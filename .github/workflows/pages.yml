@@ -29,10 +29,30 @@ jobs:
         with:
           enablement: true
 
+      # La PWA di CAA Writer vive in CAAWriter/. Se esiste una release con
+      # l'archivio web si usa quella (così il sito resta allineato alle
+      # release), altrimenti resta la copia committata in questo repository.
+      - name: Aggiorna la PWA di CAA Writer dall'ultima release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/caa-web
+          if gh release download --repo MaestroLivio/caa-writer \
+               --pattern 'CAA-Writer_*_web.zip' --dir /tmp/caa-web --clobber; then
+            rm -rf CAAWriter
+            mkdir -p CAAWriter
+            unzip -q /tmp/caa-web/CAA-Writer_*_web.zip -d CAAWriter
+            find CAAWriter -name '._*' -delete
+            echo "PWA aggiornata dall'ultima release."
+          else
+            echo "Nessun archivio web nella release: uso la copia committata."
+          fi
+
       - name: Prepara solo i file del sito
         run: |
           mkdir -p _site
-          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets _site/
+          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets CAAWriter _site/
           find _site -name '._*' -delete
 
       - name: Carica gli artefatti
