@@ -408,12 +408,11 @@ a {
 .stage {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem 0.8rem;
   place-content: center;
   justify-items: center;
-  min-height: 440px;
-  padding: 4.6rem 1.5rem 2.2rem;
+  padding: 4.6rem 1.2rem 4.2rem;
   border: 1px solid var(--line);
   border-radius: 34px;
   background:
@@ -451,7 +450,7 @@ a {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 152px;
+  max-width: 148px;
   margin: 0;
   padding: 0.72rem 0.72rem 0.82rem;
   border: 1px solid var(--line);
@@ -477,18 +476,26 @@ a {
 }
 
 .tile-a {
-  transform: rotate(-7deg);
+  transform: rotate(-4deg);
 }
 
 .tile-b {
-  transform: rotate(4deg);
+  transform: rotate(3deg);
 }
 
 .tile-c {
-  transform: rotate(6deg);
+  transform: rotate(4deg);
 }
 
 .tile-d {
+  transform: rotate(-3deg);
+}
+
+.tile-e {
+  transform: rotate(3deg);
+}
+
+.tile-f {
   transform: rotate(-4deg);
 }
 
@@ -521,7 +528,7 @@ a {
 }
 
 .badge-3 {
-  bottom: 7.5%;
+  bottom: 1.1rem;
   left: 50%;
   background: var(--card);
   border: 1px solid var(--line-strong);

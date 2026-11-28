@@ -1,7 +1,7 @@
 /* Service worker del sito hub: navigazioni sempre dalla rete,
    risorse statiche dalla cache con aggiornamento in background. */
 
-const CACHE = "maestro-livio-hub-v6";
+const CACHE = "maestro-livio-hub-v7";
 
 const SHELL = [
   "./",
@@ -20,7 +20,11 @@ const SHELL = [
   "./assets/apps/ritmolab/icon.svg",
   "./assets/apps/ritmolab/preview.jpg",
   "./assets/apps/subitizing/icon.png",
-  "./assets/apps/subitizing/preview.jpg"
+  "./assets/apps/subitizing/preview.jpg",
+  "./assets/apps/cubilab/icon.png",
+  "./assets/apps/cubilab/preview.jpg",
+  "./assets/apps/caawriter/icon.png",
+  "./assets/apps/caawriter/preview.jpg"
 ];
 
 self.addEventListener("install", (event) => {

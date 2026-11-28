@@ -12,11 +12,15 @@ Sito statico che presenta le app didattiche pubblicate su
 | Semantica in Gioco | <https://maestrolivio.github.io/SemanticaInGioco/> | <https://github.com/MaestroLivio/SemanticaInGioco> |
 | RitmoLab | <https://maestrolivio.github.io/RitmoLab/> | <https://github.com/MaestroLivio/RitmoLab> |
 | Il colpo d'occhio — Subitizing | <https://maestrolivio.github.io/subitizing/> | <https://github.com/MaestroLivio/subitizing> |
+| CubiLab 3D | <https://maestrolivio.github.io/CubiLab/> | <https://github.com/MaestroLivio/CubiLab> |
+| CAA Writer | <https://maestrolivio.github.io/CAAWriter/> | <https://github.com/MaestroLivio/caa-writer> |
 
 Le descrizioni, i numeri e le funzionalità pubblicati nel sito sono adattati
-dalle repository e dai contenuti dei quattro progetti. La sezione «Altri
-progetti» presenta invece Lumeria, ElephantCoding e CAA Writer, che non sono
-pubblicati come PWA ma come applicazioni desktop o progetti in sviluppo.
+dalle repository e dai contenuti dei sei progetti. La sezione «Altri progetti»
+presenta invece Lumeria ed ElephantCoding, che non sono pubblicati come PWA ma
+come applicazioni desktop o progetti in sviluppo. Di CAA Writer il sito presenta
+la versione web: l'app desktop Tauri aggiunge libreria dei materiali, ricerca
+offline ed esportazioni.
 
 ## Struttura
 
@@ -37,7 +41,9 @@ pubblicati come PWA ma come applicazioni desktop o progetti in sviluppo.
 │       ├── sillabe/            # icona + anteprima
 │       ├── semantica/          # icona + anteprima
 │       ├── ritmolab/           # icona + anteprima
-│       └── subitizing/         # icona + anteprima
+│       ├── subitizing/         # icona + anteprima
+│       ├── cubilab/            # icona + anteprima
+│       └── caawriter/          # icona + anteprima
 └── .github/workflows/pages.yml # pubblicazione su GitHub Pages
 ```
 
@@ -91,5 +97,11 @@ cambio di versione elimina le risorse statiche vecchie.
 - `assets/apps/subitizing/preview.jpg`: catturata dalla PWA pubblicata de
   «Il colpo d'occhio — Subitizing 0–100». La repository non include un file di
   licenza; la musica dei video è di Kevin MacLeod (CC BY 4.0).
+- `assets/apps/cubilab/icon.png` e `assets/apps/cubilab/preview.jpg`: icona
+  della PWA e schermata catturata da <https://maestrolivio.github.io/CubiLab/>.
+- `assets/apps/caawriter/icon.png` e `assets/apps/caawriter/preview.jpg`: icona
+  della PWA e schermata catturata da
+  <https://maestrolivio.github.io/CAAWriter/>. I pittogrammi ARASAAC sono di
+  Sergio Palao per il Governo d'Aragona (CC BY-NC-SA 4.0).
 
 Nomi, contenuti e licenze delle app appartengono ai rispettivi progetti.
