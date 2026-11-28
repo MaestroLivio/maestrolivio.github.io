@@ -11,11 +11,12 @@ Sito statico che presenta le app didattiche pubblicate su
 | Sillabe in Gioco | <https://maestrolivio.github.io/SillabeInGioco/> | <https://github.com/MaestroLivio/SillabeInGioco> |
 | Semantica in Gioco | <https://maestrolivio.github.io/SemanticaInGioco/> | <https://github.com/MaestroLivio/SemanticaInGioco> |
 | RitmoLab | <https://maestrolivio.github.io/RitmoLab/> | <https://github.com/MaestroLivio/RitmoLab> |
+| Il colpo d'occhio — Subitizing | <https://maestrolivio.github.io/subitizing/> | <https://github.com/MaestroLivio/subitizing> |
 
 Le descrizioni, i numeri e le funzionalità pubblicati nel sito sono adattati
-dalle repository e dai README dei tre progetti. La sezione «Altri progetti»
-presenta invece Lumeria, ElephantCoding e CAA Writer, che non sono pubblicati
-come PWA ma come applicazioni desktop o progetti in sviluppo.
+dalle repository e dai contenuti dei quattro progetti. La sezione «Altri
+progetti» presenta invece Lumeria, ElephantCoding e CAA Writer, che non sono
+pubblicati come PWA ma come applicazioni desktop o progetti in sviluppo.
 
 ## Struttura
 
@@ -35,7 +36,8 @@ come PWA ma come applicazioni desktop o progetti in sviluppo.
 │   └── apps/
 │       ├── sillabe/            # icona + anteprima
 │       ├── semantica/          # icona + anteprima
-│       └── ritmolab/           # icona + anteprima
+│       ├── ritmolab/           # icona + anteprima
+│       └── subitizing/         # icona + anteprima
 └── .github/workflows/pages.yml # pubblicazione su GitHub Pages
 ```
 
@@ -85,5 +87,9 @@ cambio di versione elimina le risorse statiche vecchie.
   (progetto CC BY 4.0).
 - `assets/apps/semantica/preview.jpg`: catturata dalla PWA pubblicata di
   Semantica in Gioco. L'app usa pittogrammi ARASAAC (CC BY-NC-SA 4.0).
+- `assets/apps/subitizing/icon.png`: icona della PWA `subitizing`.
+- `assets/apps/subitizing/preview.jpg`: catturata dalla PWA pubblicata de
+  «Il colpo d'occhio — Subitizing 0–100». La repository non include un file di
+  licenza; la musica dei video è di Kevin MacLeod (CC BY 4.0).
 
 Nomi, contenuti e licenze delle app appartengono ai rispettivi progetti.
