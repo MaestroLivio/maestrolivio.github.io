@@ -1,0 +1,45 @@
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configura GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Prepara solo i file del sito
+        run: |
+          mkdir -p _site
+          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets _site/
+          find _site -name '._*' -delete
+
+      - name: Carica gli artefatti
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4

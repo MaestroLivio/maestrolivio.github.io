@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+
+  <title>Maestro Livio — App didattiche italiane, offline e accessibili</title>
+  <meta name="description" content="Tre app didattiche italiane per la scuola dell'infanzia e primaria: Sillabe in Gioco, Semantica in Gioco e RitmoLab. PWA installabili, utilizzabili offline, senza account e senza tracciamento.">
+  <link rel="canonical" href="https://maestrolivio.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Maestro Livio">
+  <meta property="og:title" content="Maestro Livio — App didattiche italiane, offline e accessibili">
+  <meta property="og:description" content="Sillabe in Gioco, Semantica in Gioco e RitmoLab: tre laboratori didattici da installare dal browser e usare anche senza connessione.">
+  <meta property="og:url" content="https://maestrolivio.github.io/">
+  <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/sillabe/preview.jpg">
+  <meta property="og:image:alt" content="La schermata iniziale di Sillabe in Gioco">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://maestrolivio.github.io/#website",
+        "url": "https://maestrolivio.github.io/",
+        "name": "Maestro Livio",
+        "description": "App didattiche italiane, offline e accessibili per la scuola dell'infanzia e primaria.",
+        "inLanguage": "it"
+      },
+      {
+        "@type": "ItemList",
+        "name": "App didattiche di Maestro Livio",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Sillabe in Gioco",
+              "url": "https://maestrolivio.github.io/SillabeInGioco/",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "it",
+              "description": "Laboratorio di letto-scrittura con sillabe: 40 livelli di frasi, esercizi sui suoni difficili, voce italiana e schede stampabili."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "WebApplication",
+              "name": "Semantica in Gioco",
+              "url": "https://maestrolivio.github.io/SemanticaInGioco/",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "it",
+              "description": "Ambiente educativo per la competenza lessicale e semantica dai 3 agli 11 anni: 289 concetti illustrati, CAA, voce italiana e percorsi adattivi."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "WebApplication",
+              "name": "RitmoLab",
+              "url": "https://maestrolivio.github.io/RitmoLab/",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "it",
+              "description": "Laboratorio musicale per la scuola primaria: editor di partiture, body percussion, strumentario Orff e solmisazione Kodály in 88 livelli."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Maestro Livio — App didattiche, torna all'inizio">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+          <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+          <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+          <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Maestro Livio</strong>
+          <span>App didattiche</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <a href="#app">Le app</a>
+        <a href="#principi">Principi</a>
+        <a href="#installare">Installare</a>
+        <a href="#progetti">Progetti</a>
+        <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+          GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          <span class="sr-only">(si apre in una nuova scheda)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Didattica italiana, dentro e fuori la classe</p>
+          <h1>Imparare giocando, <span class="mark">anche senza connessione</span>.</h1>
+          <p class="lead">Tre ambienti didattici per la scuola dell'infanzia e primaria: letto-scrittura, competenza semantica ed educazione musicale. Si installano dal browser, funzionano offline e tengono i dati sul dispositivo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#app">
+              Scopri le app
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+              Codice su GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              <span class="sr-only">(si apre in una nuova scheda)</span>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li>PWA installabili</li>
+            <li>Offline dopo la prima visita</li>
+            <li>Nessun tracciamento</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="stage">
+            <span class="badge badge-1" aria-hidden="true">PWA</span>
+            <span class="badge badge-2" aria-hidden="true">Offline</span>
+            <span class="badge badge-3" aria-hidden="true">Accessibile</span>
+
+            <figure class="tile tile-a">
+              <img src="assets/apps/sillabe/icon.png" alt="" width="512" height="512">
+              <figcaption>Sillabe</figcaption>
+            </figure>
+            <figure class="tile tile-b">
+              <img src="assets/apps/semantica/icon.png" alt="" width="512" height="512">
+              <figcaption>Semantica</figcaption>
+            </figure>
+            <figure class="tile tile-c">
+              <img src="assets/apps/ritmolab/icon.svg" alt="" width="512" height="512">
+              <figcaption>RitmoLab</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section apps" id="app">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Le app</p>
+          <h2>Tre laboratori, un modo di imparare</h2>
+          <p class="section-lead">Ogni progetto nasce da un bisogno concreto in classe ed è pubblicato come PWA su GitHub Pages. Codice, documentazione e release vivono nella repository originale di ciascuna app.</p>
+        </header>
+
+        <div class="app-grid">
+          <article class="app-card reveal" style="--accent:#2b6ca8; --accent-soft:#e8f1f9">
+            <div class="shot">
+              <div class="shot-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">maestrolivio.github.io/SillabeInGioco</span>
+              </div>
+              <div class="shot-img">
+                <img src="assets/apps/sillabe/preview.jpg" alt="La schermata iniziale di Sillabe in Gioco con il menu dei percorsi didattici." width="1400" height="1070" loading="lazy">
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="app-icon" src="assets/apps/sillabe/icon.png" alt="" width="56" height="56" loading="lazy">
+                <div>
+                  <h3>Sillabe in Gioco</h3>
+                  <p class="tagline">Laboratorio di letto-scrittura</p>
+                </div>
+              </div>
+              <p class="card-desc">Si compongono frasi trascinando tessere sillabiche, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, centouno esercizi su suoni e sillabe e il «Viaggio delle sillabe» con oltre 1.900 attività generate.</p>
+              <ul class="chips" aria-label="Sillabe in Gioco in sintesi">
+                <li>40 livelli</li>
+                <li>1.900+ esercizi</li>
+                <li>Voce italiana</li>
+                <li>Schede A4</li>
+              </ul>
+              <div class="card-links">
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener" aria-label="Apri l'app: Sillabe in Gioco (nuova scheda)">
+                  Apri l'app
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener" aria-label="Repository GitHub di Sillabe in Gioco (nuova scheda)">
+                  Repository
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-card reveal" style="--accent:#a94f2a; --accent-soft:#f8ebe3">
+            <div class="shot">
+              <div class="shot-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">maestrolivio.github.io/SemanticaInGioco</span>
+              </div>
+              <div class="shot-img">
+                <img src="assets/apps/semantica/preview.jpg" alt="La schermata di benvenuto di Semantica in Gioco con la creazione di un profilo pseudonimo." width="1400" height="980" loading="lazy">
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="app-icon" src="assets/apps/semantica/icon.png" alt="" width="56" height="56" loading="lazy">
+                <div>
+                  <h3>Semantica in Gioco</h3>
+                  <p class="tagline">Un atlante di parole</p>
+                </div>
+              </div>
+              <p class="card-desc">Immagini, suoni e relazioni tipizzate per capire, categorizzare, descrivere e raccontare. Venti moduli didattici, 289 concetti illustrati con pittogrammi ARASAAC e una barra CAA sempre disponibile, dai 3 agli 11 anni.</p>
+              <ul class="chips" aria-label="Semantica in Gioco in sintesi">
+                <li>20 moduli</li>
+                <li>289 concetti</li>
+                <li>CAA</li>
+                <li>3–11 anni</li>
+              </ul>
+              <div class="card-links">
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SemanticaInGioco/" target="_blank" rel="noopener" aria-label="Apri l'app: Semantica in Gioco (nuova scheda)">
+                  Apri l'app
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/SemanticaInGioco" target="_blank" rel="noopener" aria-label="Repository GitHub di Semantica in Gioco (nuova scheda)">
+                  Repository
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-card reveal" style="--accent:#63458f; --accent-soft:#f0ebf7">
+            <div class="shot">
+              <div class="shot-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">maestrolivio.github.io/RitmoLab</span>
+              </div>
+              <div class="shot-img">
+                <img src="assets/apps/ritmolab/preview.jpg" alt="La schermata principale di RitmoLab con l'editor di partiture e i livelli musicali." width="1280" height="800" loading="lazy">
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="app-icon" src="assets/apps/ritmolab/icon.svg" alt="" width="56" height="56" loading="lazy">
+                <div>
+                  <h3>RitmoLab</h3>
+                  <p class="tagline">Laboratorio musicale</p>
+                </div>
+              </div>
+              <p class="card-desc">Editor di partiture, body percussion, strumentario Orff e solmisazione Kodály in ottantotto livelli, quarantotto ritmici e quaranta melodici. Con dettato, metronomo, accompagnamento MIDI e trentanove campioni inclusi.</p>
+              <ul class="chips" aria-label="RitmoLab in sintesi">
+                <li>88 livelli</li>
+                <li>Body percussion</li>
+                <li>Orff e Kodály</li>
+                <li>39 campioni</li>
+              </ul>
+              <div class="card-links">
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener" aria-label="Apri l'app: RitmoLab (nuova scheda)">
+                  Apri l'app
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/RitmoLab" target="_blank" rel="noopener" aria-label="Repository GitHub di RitmoLab (nuova scheda)">
+                  Repository
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="source-note">Descrizioni, numeri e funzionalità sono adattati dalle repository originali su GitHub e si riferiscono alle versioni pubblicate nel novembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="section principles" id="principi">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Principi</p>
+          <h2>Scelte che si vedono nell'uso</h2>
+          <p class="section-lead">Non solo funzioni: il modo in cui un'app si comporta con chi la usa, con la rete e con i dati è parte del progetto didattico.</p>
+        </header>
+
+        <ul class="principles-grid">
+          <li class="principle reveal">
+            <span class="p-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+            </span>
+            <h3>Offline per davvero</h3>
+            <p>Un service worker conserva l'app e i materiali: dopo la prima visita non serve la connessione, nemmeno in aula o in laboratorio.</p>
+          </li>
+          <li class="principle reveal">
+            <span class="p-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M6.5 10H12h5.5"/></svg>
+            </span>
+            <h3>Accessibile per progetto</h3>
+            <p>Tastiera, lettori di schermo, contrasto, testi ingrandibili e rispetto di «riduci movimento». Dove serve, la CAA è parte dell'interfaccia.</p>
+          </li>
+          <li class="principle reveal">
+            <span class="p-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Dati sul dispositivo</h3>
+            <p>Niente account, analytics o pubblicità. Profili pseudonimi, progressi e personalizzazioni restano nel browser o nella cartella dell'app.</p>
+          </li>
+          <li class="principle reveal">
+            <span class="p-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>
+            </span>
+            <h3>Progetti trasparenti</h3>
+            <p>Codice, contenuti didattici e scelte di progetto sono pubblici su GitHub, con licenze, attribuzioni e limiti dichiarati.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section install" id="installare">
+      <div class="wrap">
+        <div class="install-panel reveal">
+          <div class="install-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span> Installare</p>
+            <h2>Dal browser alla scrivania in tre passi</h2>
+            <p>Le tre app sono PWA: si aprono subito e, se vuoi, diventano applicazioni a sé stanti, con la loro icona e la loro finestra.</p>
+          </div>
+
+          <ol class="steps">
+            <li>
+              <span class="step-n" aria-hidden="true">1</span>
+              <div>
+                <h3>Apri l'app</h3>
+                <p>Scegli un laboratorio e aprilo nel browser, anche da un tablet o dalla LIM.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n" aria-hidden="true">2</span>
+              <div>
+                <h3>Installa</h3>
+                <p>In Chrome o Edge usa l'icona di installazione nella barra degli indirizzi. Su Safari: File → Aggiungi al Dock; su iPhone e iPad: Condividi → Aggiungi alla schermata Home.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n" aria-hidden="true">3</span>
+              <div>
+                <h3>Lavora offline</h3>
+                <p>Dalla seconda apertura l'app parte senza rete. I progressi restano sul dispositivo.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="progetti">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Altri progetti</p>
+          <h2>Oltre le tre PWA</h2>
+          <p class="section-lead">Alcune idee vivono come applicazioni desktop o sono in sviluppo attivo. Anche qui il codice e la documentazione sono aperti.</p>
+        </header>
+
+        <ul class="project-list">
+          <li class="reveal">
+            <div class="project-main">
+              <h3>Lumeria</h3>
+              <p>Gioco educativo 3D in italiano per bambini di 5–7 anni: 100 missioni in 10 regioni, nessun combattimento né timer, offline e con il gamepad come input principale. Sviluppato con Godot 4.7.</p>
+            </div>
+            <span class="project-tag">Desktop · Godot</span>
+            <a class="link-quiet" href="https://github.com/MaestroLivio/lumeria" target="_blank" rel="noopener" aria-label="Repository GitHub di Lumeria (nuova scheda)">
+              GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <div class="project-main">
+              <h3>ElephantCoding</h3>
+              <p>«Nilo l'elefantino che programma»: un gioco educativo 3D per il pensiero computazionale, la logica e la matematica, con 90 missioni in 9 mondi dalla scuola dell'infanzia alla secondaria di primo grado.</p>
+            </div>
+            <span class="project-tag">Desktop · Godot</span>
+            <a class="link-quiet" href="https://github.com/MaestroLivio/ElephantCoding" target="_blank" rel="noopener" aria-label="Repository GitHub di ElephantCoding (nuova scheda)">
+              GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <div class="project-main">
+              <h3>CAA Writer</h3>
+              <p>Videoscrittore CAA offline con simbolizzazione assistita in italiano e Visual Resource Studio per materiali CAA, ABA e TEACCH. Applicazione desktop Tauri 2, pensata anche per computer con 4 GB di RAM.</p>
+            </div>
+            <span class="project-tag">Desktop · in sviluppo</span>
+            <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener" aria-label="Repository GitHub di CAA Writer (nuova scheda)">
+              GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">Maestro Livio</p>
+        <p>App didattiche italiane, offline e accessibili. Progetti indipendenti di Livio Luppino per la scuola, lo studio e la famiglia.</p>
+      </div>
+
+      <nav aria-label="Link alle app">
+        <h2>Le app</h2>
+        <a href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener">Sillabe in Gioco<span class="sr-only"> (nuova scheda)</span></a>
+        <a href="https://maestrolivio.github.io/SemanticaInGioco/" target="_blank" rel="noopener">Semantica in Gioco<span class="sr-only"> (nuova scheda)</span></a>
+        <a href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener">RitmoLab<span class="sr-only"> (nuova scheda)</span></a>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Progetto</h2>
+        <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nuova scheda)</span></a>
+        <a href="#principi">Principi</a>
+        <a href="#installare">Installare</a>
+        <a href="#progetti">Altri progetti</a>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> Livio Luppino. Nomi, contenuti e licenze appartengono ai rispettivi progetti.</p>
+      <p>Nessun cookie, nessun analytics, nessuna richiesta a servizi esterni.</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
