@@ -231,9 +231,9 @@
         <section class="download-section" id="download">
           <div class="wrap">
             <header class="section-head" style="margin-bottom: 2rem;">
-              <p class="eyebrow" style="color: var(--terracotta);"><span aria-hidden="true"></span> Download</p>
-              <h2>Correct version for your operating system</h2>
-              <p>Choose the version suitable for your device: apps are available as PWA for all systems and as desktop app for CAA Writer.</p>
+              <p class="eyebrow" style="color: var(--terracotta);"><span aria-hidden="true"></span> Download</h2>
+              <h2>Get the right version for your device</h2>
+              <p>Choose the installation method that best fits your device and workflow. All apps are Progressive Web Apps (PWA) that work offline after the first visit.</p>
             </header>
 
             <div class="download-grid">
@@ -243,8 +243,16 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </div>
                 <h3>Windows</h3>
-                <p>Install as PWA on Windows 10/11</p>
-                <a class="btn btn-primary btn-sm" href="#" id="win-pwa-link" aria-label="Install Sillabe in Gioco PWA on Windows">
+                <p>Install as PWA on Windows 10/11 via Edge or Chrome</p>
+                <details class="download-details">
+                  <summary>Step-by-step instructions</summary>
+                  <ol>
+                    <li>Open the app in Edge or Chrome</li>
+                    <li>Click the install icon in the address bar</li>
+                    <li>Confirm installation to your desktop</li>
+                  </ol>
+                </details>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on Windows">
                   Install PWA
                 </a>
                 <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
@@ -259,8 +267,16 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </div>
                 <h3>macOS</h3>
-                <p>Install as PWA on macOS</p>
-                <a class="btn btn-primary btn-sm" href="#" id="mac-pwa-link" aria-label="Install Sillabe in Gioco PWA on macOS">
+                <p>Install as PWA on macOS via Safari or Chrome</p>
+                <details class="download-details">
+                  <summary>Step-by-step instructions</summary>
+                  <ol>
+                    <li>Open the app in Safari or Chrome</li>
+                    <li>Choose File → Add to Dock (Safari) or click the install icon (Chrome)</li>
+                    <li>The app appears in your Dock and Applications folder</li>
+                  </ol>
+                </details>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on macOS">
                   Install PWA
                 </a>
                 <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
@@ -275,13 +291,62 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </div>
                 <h3>Linux</h3>
-                <p>Install as PWA on Linux</p>
-                <a class="btn btn-primary btn-sm" href="#" id="linux-pwa-link" aria-label="Install Sillabe in Gioco PWA on Linux">
+                <p>Install as PWA on Linux via Chrome, Edge, or Firefox</p>
+                <details class="download-details">
+                  <summary>Step-by-step instructions</summary>
+                  <ol>
+                    <li>Open the app in your browser</li>
+                    <li>Look for the install icon in the address bar</li>
+                    <li>Click to install as a native app</li>
+                  </ol>
+                </details>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on Linux">
                   Install PWA
                 </a>
                 <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
                   GitHub Repository
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+
+              <!-- iOS card -->
+              <div class="download-card" id="ios-card">
+                <div class="download-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </div>
+                <h3>iPhone & iPad</h3>
+                <p>Add to Home Screen as a native app</p>
+                <details class="download-details">
+                  <summary>Step-by-step instructions</summary>
+                  <ol>
+                    <li>Open the app in Safari</li>
+                    <li>Tap the Share button (square with arrow)</li>
+                    <li>Select "Add to Home Screen"</li>
+                    <li>Tap "Add" in the top right</li>
+                  </ol>
+                </details>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Add Sillabe in Gioco to iOS Home Screen">
+                  Add to Home Screen
+                </a>
+              </div>
+
+              <!-- Android card -->
+              <div class="download-card" id="android-card">
+                <div class="download-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </div>
+                <h3>Android</h3>
+                <p>Add to Home Screen as a native app</p>
+                <details class="download-details">
+                  <summary>Step-by-step instructions</summary>
+                  <ol>
+                    <li>Open the app in Chrome</li>
+                    <li>Tap the install icon in the address bar</li>
+                    <li>Confirm installation</li>
+                  </ol>
+                </details>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Add Sillabe in Gioco to Android Home Screen">
+                  Install PWA
                 </a>
               </div>
 
@@ -291,7 +356,8 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px; color: #a94f2a;"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </div>
                 <h3>CAA Writer Desktop</h3>
-                <p>Tauri desktop app with material library, offline search and exports</p>
+                <p>Tauri desktop app with material library, offline search and exports (PDF, DOCX, PPTX)</p>
+                <p>Requires 4 GB RAM minimum</p>
                 <a class="btn btn-primary btn-sm" href="https://github.com/MaestroLivio/caa-writer/releases" target="_blank" rel="noopener">
                   Download desktop app
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -304,7 +370,10 @@
             </div>
 
             <p class="download-note" style="margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.82rem;">
-              All apps are Progressive Web Apps (PWA): they open in the browser and can be installed to the desktop. CAA Writer also has a dedicated desktop version.
+              All apps are Progressive Web Apps (PWA): they open in the browser and can be installed to the desktop. 
+              iPhone/iPad: Use Safari → Share → Add to Home Screen.
+              Android: Use Chrome → Install icon in address bar.
+              CAA Writer has a dedicated Tauri desktop application.
             </p>
           </div>
         </section>
@@ -698,40 +767,48 @@
       const lang = params.get('it');
       const htmlLang = document.documentElement.lang;
       const langSwitch = document.querySelector('.lang-switch');
+      const isInitialLoad = !langSwitch.dataset.initialized;
 
       function switchLanguage(lang) {
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.lang = lang;
+        
         if (lang === 'it') {
-          document.documentElement.lang = 'it';
           document.querySelector('meta[property="og:locale"]').content = 'it_IT';
           document.querySelector('meta[name="twitter:locale"]').content = 'it';
-          if (langSwitch) langSwitch.textContent = 'EN';
-          // Update meta tags for Italian
-          document.querySelector('title').textContent = 'Maestro Livio — App didattiche italiane, offline e accessibili';
-          document.querySelector('meta[name="description"]').content = 'Sei app didattiche italiane per la scuola dell'infanzia e primaria: Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer. PWA installabili, utilizzabili offline, senza account e senza tracciamento.';
           document.querySelector('meta[property="og:title"]').content = 'Maestro Livio — App didattiche italiane, offline e accessibili';
           document.querySelector('meta[property="og:description"]').content = 'Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer: sei laboratori didattici da installare dal browser e usare anche senza connessione.';
           document.querySelector('meta[property="og:locale"]').content = 'it_IT';
           document.querySelector('link[rel="canonical"]').href = 'https://maestrolivio.github.io/';
+          if (langSwitch) {
+            langSwitch.textContent = 'EN';
+            langSwitch.dataset.direction = 'to-en';
+            langSwitch.title = 'English version';
+          }
         } else {
-          document.documentElement.lang = 'en';
           document.querySelector('meta[property="og:locale"]').content = 'en_US';
-          if (langSwitch) langSwitch.textContent = 'IT';
-          // Update meta tags for English
-          document.querySelector('title').textContent = 'Maestro Livio — Italian didactic apps, offline and accessible';
-          document.querySelector('meta[name="description"]').content = 'Six Italian didactic apps for kindergarten and primary school: Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D and CAA Writer. PWA installable, usable offline, no account and no tracking.';
+          document.querySelector('meta[name="twitter:locale"]').content = 'en';
           document.querySelector('meta[property="og:title"]').content = 'Maestro Livio — Italian didactic apps, offline and accessible';
           document.querySelector('meta[property="og:description"]').content = 'Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D and CAA Writer: six didactic laboratories to install from the browser and use even without connection.';
           document.querySelector('meta[property="og:locale"]').content = 'en_US';
           document.querySelector('link[rel="canonical"]').href = 'https://maestrolivio.github.io/?it';
+          if (langSwitch) {
+            langSwitch.textContent = 'IT';
+            langSwitch.dataset.direction = 'to-it';
+            langSwitch.title = 'Versione italiana';
+          }
         }
       }
 
       if (langSwitch) {
+        langSwitch.dataset.initialized = 'true';
+        langSwitch.title = lang === 'it' ? 'English version' : 'Versione italiana';
+        
         langSwitch.addEventListener('click', (e) => {
           e.preventDefault();
-          const newLang = document.documentElement.lang === 'it' ? 'en' : 'it';
+          const currentLang = document.documentElement.lang;
+          const newLang = currentLang === 'it' ? 'en' : 'it';
           switchLanguage(newLang);
-          // Reload with language param
           window.location.search = newLang === 'it' ? '?it' : '?en';
         });
       }
@@ -739,6 +816,11 @@
       // Initial switch
       if (lang) {
         switchLanguage(lang);
+      }
+      
+      // Add aria-label based on current language
+      if (langSwitch) {
+        langSwitch.setAttribute('aria-label', lang === 'it' ? 'English version' : 'Versione italiana');
       }
     })();
 
@@ -774,12 +856,41 @@
 
       const os = detectOS();
 
+      // Show OS detection banner
+      const banner = document.createElement('div');
+      banner.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--green);
+        color: #fbf8f2;
+        padding: 0.75rem 1rem;
+        font-size: 0.88rem;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(31, 92, 74, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      };
+      banner.innerHTML = \`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg> Rilevato sistema operativo: <strong>${os === 'windows' ? 'Windows' : os === 'macos' ? 'macOS' : os === 'linux' ? 'Linux' : os === 'ios' ? 'iOS' : os === 'android' ? 'Android' : 'Web'}</strong>. Mostra la versione corretta qui sotto.`;
+      document.body.insertBefore(banner, document.body.firstChild);
+
       // Update download card links based on OS
       const downloadCards = document.querySelectorAll('.download-card');
       const winCard = document.getElementById('win-card');
       const macCard = document.getElementById('mac-card');
       const linuxCard = document.getElementById('linux-card');
       const caaCard = document.getElementById('caa-card');
+      const iosCard = document.getElementById('ios-card');
+      const androidCard = document.getElementById('android-card');
+
+      // Remove the banner after 5 seconds
+      setTimeout(() => {
+        if (banner && banner.parentNode) {
+          banner.parentNode.removeChild(banner);
+        }
+      }, 5000);
 
       // PWA install links per app
       const pwaLinks = {
@@ -796,9 +907,9 @@
         windows: 'win-card',
         macos: 'mac-card',
         linux: 'linux-card',
-        ios: 'mac-card', // iOS uses similar PWA installation
-        android: 'mac-card', // Android uses similar PWA installation
-        web: 'mac-card' // default
+        ios: 'ios-card', // iOS gets iOS-specific card
+        android: 'android-card', // Android gets Android-specific card
+        web: 'mac-card' // default to macOS card
       };
 
       const activeCardId = osToCard[os] || 'mac-card';
@@ -806,7 +917,7 @@
 
       // Hide all cards except the active one
       downloadCards.forEach(card => {
-        if (card.id !== activeCardId) {
+        if (card.id !== activeCardId && card.id !== 'caa-card') {
           card.style.display = 'none';
         }
       });
