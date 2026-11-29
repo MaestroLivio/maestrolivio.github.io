@@ -1,7 +1,7 @@
 /* Service worker del sito hub: navigazioni sempre dalla rete,
    risorse statiche dalla cache con aggiornamento in background. */
 
-const CACHE = "maestro-livio-hub-v7";
+const CACHE = "maestro-livio-hub-v8";
 
 const SHELL = [
   "./",
