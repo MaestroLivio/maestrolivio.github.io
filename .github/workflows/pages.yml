@@ -52,7 +52,7 @@ jobs:
       - name: Prepara solo i file del sito
         run: |
           mkdir -p _site
-          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets app en CAAWriter _site/
+          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets app en CAAWriter .well-known _site/
           find _site -name '._*' -delete
           for f in index.html en/index.html app/sillabe.html en/app/sillabe.html assets/motion.css; do
             test -f "_site/$f" || { echo "File mancante: $f"; exit 1; }
