@@ -52,7 +52,7 @@ jobs:
       - name: Prepara solo i file del sito
         run: |
           mkdir -p _site
-          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets CAAWriter _site/
+          cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets CAAWriter .well-known _site/
           find _site -name '._*' -delete
 
       - name: Carica gli artefatti
