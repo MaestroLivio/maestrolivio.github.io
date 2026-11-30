@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="it" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>RitmoLab — Maestro Livio</title>
+  <meta name="description" content="Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli, 48 ritmici e 40 melodici. Con dettato, metronomo, base MIDI e 39 campioni inclusi.">
+  <link rel="canonical" href="https://maestrolivio.github.io/app/ritmolab.html">
+  <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/ritmolab.html">
+  <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/ritmolab.html">
+  <link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/ritmolab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Maestro Livio">
+  <meta property="og:title" content="RitmoLab — Maestro Livio">
+  <meta property="og:description" content="Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli, 48 ritmici e 40 melodici. Con dettato, metronomo, base MIDI e 39 campioni inclusi.">
+  <meta property="og:url" content="https://maestrolivio.github.io/app/ritmolab.html">
+  <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/ritmolab/preview.jpg">
+  <meta property="og:image:alt" content="La schermata principale di RitmoLab con l&#x27;editor di partitura e i livelli musicali.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove("no-js");
+    root.classList.add("js");
+    try {
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || "")) return;
+      var q = new URLSearchParams(location.search);
+      var pref = q.get("lang");
+      if (pref === "it" || pref === "en") localStorage.setItem("ml-lang", pref);
+      else pref = localStorage.getItem("ml-lang");
+      var langs = navigator.languages || [];
+      var primary = langs[0] || navigator.language || "en";
+      var italian = /^it(-|$)/i.test(primary);
+      var want = pref || (italian ? "it" : "en");
+      if (want !== "it") location.replace("../en/app/ritmolab.html" + (location.hash || ""));
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/motion.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RitmoLab",
+  "url": "https://maestrolivio.github.io/RitmoLab/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "it",
+  "description": "Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli, 48 ritmici e 40 melodici. Con dettato, metronomo, base MIDI e 39 campioni inclusi.",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#top" aria-label="Maestro Livio — app didattiche, torna all&#x27;inizio">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+        <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+        <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+        <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Maestro Livio</strong>
+        <span>App didattiche</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="../index.html#app">App</a>
+      <a href="../index.html#principles">Principi</a>
+      <a href="../index.html#install">Installazione</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(si apre in una nuova scheda)</span>
+      </a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="lang-switch" href="../en/app/ritmolab.html" data-set-lang="en" hreflang="en" lang="en" aria-label="Passa alla versione inglese">EN</a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero app-hero">
+      <span class="hero-blob b1" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Laboratorio musicale</p>
+          <h1>RitmoLab</h1>
+          <p class="lead">Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli, 48 ritmici e 40 melodici. Con dettato, metronomo, base MIDI e 39 campioni inclusi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener">
+              Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/RitmoLab" target="_blank" rel="noopener">
+              Codice su GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            </a>
+          </div>
+          <ul class="hero-facts"><li>PWA installabile</li><li>Offline dopo la prima visita</li><li>Nessun tracciamento</li></ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="playground app-playground">
+            <span class="doodle doodle-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+            <span class="doodle doodle-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="doodle doodle-squiggle" aria-hidden="true"><svg viewBox="0 0 70 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26c8-20 16 10 24-6s14 12 22-4 10 2 16 0"/></svg></span>
+            <span class="doodle doodle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+            <span class="doodle doodle-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+            <figure class="app-hero-media">
+              <img src="../assets/apps/ritmolab/preview.jpg" alt="La schermata principale di RitmoLab con l&#x27;editor di partitura e i livelli musicali." width="1200" height="900">
+            </figure>
+            <span class="floating-icon" aria-hidden="true">
+              <img src="../assets/apps/ritmolab/icon.svg" alt="" width="64" height="64">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="learn">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Cosa si impara</p>
+          <h2>Competenze e attività</h2>
+        </header>
+
+        <ul class="chips app-chips" style="--accent:#63458f; --accent-soft:#f0ebf7" aria-label="RitmoLab — in sintesi"><li>88 livelli</li><li>Body percussion</li><li>Orff e Kodály</li><li>39 campioni</li></ul>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Editor di partitura</h3>
+            <p>Scrivi, ascolta e modifica ritmi e melodie direttamente nel browser.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Body percussion</h3>
+            <p>Mani, piedi e voce per sentire il ritmo prima di leggerlo.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Strumentario Orff</h3>
+            <p>Marimba, xilofono, tamburi e legnetti per suonare insieme.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Solfeggio Kodály</h3>
+            <p>La voce e i gesti per leggere le note con il metodo Kodály.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Dettato e metronomo</h3>
+            <p>Allena l'orecchio con il dettato ritmico e tieni il tempo con il metronomo.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="how-it-works">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Come funziona</p>
+          <h2>Il percorso in quattro passi</h2>
+        </header>
+        <ol class="steps-custom"><li>
+              <span class="step-nr" aria-hidden="true">1</span>
+              <h3>Ascolta il livello</h3>
+              <p>Parti dall'esempio e riconosci il ritmo.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">2</span>
+              <h3>Suona con il corpo</h3>
+              <p>Riproduci il pattern con la body percussion.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">3</span>
+              <h3>Crea la partitura</h3>
+              <p>Trascina le note e costruisci il tuo brano.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">4</span>
+              <h3>Verifica con il dettato</h3>
+              <p>Ascolta, scrivi e controlla.</p>
+            </li></ol>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="specs">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Scheda tecnica</p>
+          <h2>Dettagli dell'app</h2>
+        </header>
+        <dl class="app-specs"><dt>Pubblicazione</dt>
+          <dd>PWA su GitHub Pages</dd>
+          <dt>Licenza</dt>
+          <dd>Contenuti aperti, codice su GitHub</dd>
+          <dt>Destinatari</dt>
+          <dd>Scuola primaria</dd>
+          <dt>Competenze</dt>
+          <dd>Ritmo, melodia, lettura della partitura, body percussion, solfeggio</dd>
+          <dt>Tecnologia</dt>
+          <dd>Web Audio API, MIDI e JavaScript</dd>
+          <dt>Contenuti</dt>
+          <dd>88 livelli, 48 ritmici e 40 melodici, 39 campioni</dd>
+          <dt>Dispositivi</dt>
+          <dd>Computer, tablet, Chromebook e LIM</dd>
+          <dt>Accessibilità</dt>
+          <dd>Navigazione da tastiera e controlli leggibili</dd>
+          <dt>Lingua</dt>
+          <dd>Interfaccia italiana</dd></dl>
+        <p class="source-note">Dati e funzioni sono adattati dal repository GitHub originale e si riferiscono alla versione pubblicata a novembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Prova RitmoLab adesso</h2>
+            <p>Funziona nel browser, si installa in un attimo e resta disponibile anche offline.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/RitmoLab" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">Maestro Livio</p>
+      <p>App didattiche italiane, offline e accessibili. Progetti indipendenti di Livio Luppino per la scuola, lo studio e la famiglia.</p>
+    </div>
+
+    <nav aria-label="Collegamenti alle app">
+      <h2>App</h2>
+      <a href="sillabe.html">Sillabe in Gioco</a>
+      <a href="semantica.html">Semantica in Gioco</a>
+      <a href="ritmolab.html" aria-current="page">RitmoLab</a>
+      <a href="subitizing.html">Il colpo d'occhio</a>
+      <a href="cubilab.html">CubiLab 3D</a>
+      <a href="caawriter.html">CAA Writer</a>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Progetto</h2>
+      <a href="../index.html#principles">Principi</a>
+      <a href="../index.html#install">Installazione</a>
+      <a href="../index.html#projects">Altri progetti</a>
+      <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (si apre in una nuova scheda)</span></a>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Livio Luppino. Nomi, contenuti e licenze appartengono ai rispettivi progetti.</p>
+    <p>Nessun cookie, nessuna analitica, nessuna richiesta a servizi esterni.</p>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-label-pause="Pausa animazioni" data-label-play="Riprendi animazioni">Pausa animazioni</button>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

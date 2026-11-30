@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="it" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Sillabe in Gioco — Maestro Livio</title>
+  <meta name="description" content="Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività generate.">
+  <link rel="canonical" href="https://maestrolivio.github.io/app/sillabe.html">
+  <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/sillabe.html">
+  <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/sillabe.html">
+  <link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/sillabe.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Maestro Livio">
+  <meta property="og:title" content="Sillabe in Gioco — Maestro Livio">
+  <meta property="og:description" content="Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività generate.">
+  <meta property="og:url" content="https://maestrolivio.github.io/app/sillabe.html">
+  <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/sillabe/preview.jpg">
+  <meta property="og:image:alt" content="La schermata iniziale di Sillabe in Gioco con il menu dei percorsi didattici.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove("no-js");
+    root.classList.add("js");
+    try {
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || "")) return;
+      var q = new URLSearchParams(location.search);
+      var pref = q.get("lang");
+      if (pref === "it" || pref === "en") localStorage.setItem("ml-lang", pref);
+      else pref = localStorage.getItem("ml-lang");
+      var langs = navigator.languages || [];
+      var primary = langs[0] || navigator.language || "en";
+      var italian = /^it(-|$)/i.test(primary);
+      var want = pref || (italian ? "it" : "en");
+      if (want !== "it") location.replace("../en/app/sillabe.html" + (location.hash || ""));
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/motion.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sillabe in Gioco",
+  "url": "https://maestrolivio.github.io/SillabeInGioco/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "it",
+  "description": "Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività generate.",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#top" aria-label="Maestro Livio — app didattiche, torna all&#x27;inizio">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+        <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+        <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+        <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Maestro Livio</strong>
+        <span>App didattiche</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="../index.html#app">App</a>
+      <a href="../index.html#principles">Principi</a>
+      <a href="../index.html#install">Installazione</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(si apre in una nuova scheda)</span>
+      </a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="lang-switch" href="../en/app/sillabe.html" data-set-lang="en" hreflang="en" lang="en" aria-label="Passa alla versione inglese">EN</a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero app-hero">
+      <span class="hero-blob b1" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Laboratorio di scrittura</p>
+          <h1>Sillabe in Gioco</h1>
+          <p class="lead">Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività generate.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener">
+              Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
+              Codice su GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            </a>
+          </div>
+          <ul class="hero-facts"><li>PWA installabile</li><li>Offline dopo la prima visita</li><li>Nessun tracciamento</li></ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="playground app-playground">
+            <span class="doodle doodle-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+            <span class="doodle doodle-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="doodle doodle-squiggle" aria-hidden="true"><svg viewBox="0 0 70 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26c8-20 16 10 24-6s14 12 22-4 10 2 16 0"/></svg></span>
+            <span class="doodle doodle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+            <span class="doodle doodle-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+            <figure class="app-hero-media">
+              <img src="../assets/apps/sillabe/preview.jpg" alt="La schermata iniziale di Sillabe in Gioco con il menu dei percorsi didattici." width="1200" height="900">
+            </figure>
+            <span class="floating-icon" aria-hidden="true">
+              <img src="../assets/apps/sillabe/icon.png" alt="" width="64" height="64">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="learn">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Cosa si impara</p>
+          <h2>Competenze e attività</h2>
+        </header>
+
+        <ul class="chips app-chips" style="--accent:#2b6ca8; --accent-soft:#e8f1f9" aria-label="Sillabe in Gioco — in sintesi"><li>40 livelli</li><li>1.900+ esercizi</li><li>Voce italiana</li><li>Schede stampabili</li></ul>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Apprendimento multisensoriale</h3>
+            <p>Tessere visive, audio in italiano e trascinamento: si impara toccando, ascoltando e componendo.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Difficoltà che cresce con te</h3>
+            <p>Si parte dalle sillabe singole e si arriva alle frasi complete, un passo alla volta.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Schede pronte da stampare</h3>
+            <p>Esercizi in formato A4 da stampare per il lavoro in classe o a casa.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Un viaggio tra le sillabe</h3>
+            <p>Oltre 1.900 attività generate per allenarsi senza incontrare sempre lo stesso esercizio.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="how-it-works">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Come funziona</p>
+          <h2>Il percorso in quattro passi</h2>
+        </header>
+        <ol class="steps-custom"><li>
+              <span class="step-nr" aria-hidden="true">1</span>
+              <h3>Scegli il percorso</h3>
+              <p>Apri uno dei quaranta livelli, dalle sillabe alle frasi.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">2</span>
+              <h3>Trascina e componi</h3>
+              <p>Sposta le tessere e ascolta la pronuncia italiana.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">3</span>
+              <h3>Esercitati e conquista le stelle</h3>
+              <p>Completa gli esercizi e sblocca il livello successivo.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">4</span>
+              <h3>Stampa e condividi</h3>
+              <p>Genera una scheda su misura per la classe.</p>
+            </li></ol>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="specs">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Scheda tecnica</p>
+          <h2>Dettagli dell'app</h2>
+        </header>
+        <dl class="app-specs"><dt>Pubblicazione</dt>
+          <dd>PWA su GitHub Pages</dd>
+          <dt>Licenza</dt>
+          <dd>Contenuti aperti, codice su GitHub</dd>
+          <dt>Destinatari</dt>
+          <dd>Scuola dell'infanzia e primaria</dd>
+          <dt>Competenze</dt>
+          <dd>Scrittura per sillabe, riconoscimento dei suoni, composizione di frasi</dd>
+          <dt>Tecnologia</dt>
+          <dd>HTML5, CSS3 e JavaScript, senza dipendenze esterne</dd>
+          <dt>Memoria</dt>
+          <dd>Dati e progressi salvati nel browser (IndexedDB)</dd>
+          <dt>Dispositivi</dt>
+          <dd>Computer, tablet, Chromebook e LIM</dd>
+          <dt>Accessibilità</dt>
+          <dd>Navigazione da tastiera, screen reader e contrasto elevato</dd>
+          <dt>Lingua</dt>
+          <dd>Interfaccia italiana con lettura vocale</dd></dl>
+        <p class="source-note">Dati e funzioni sono adattati dal repository GitHub originale e si riferiscono alla versione pubblicata a novembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Prova Sillabe in Gioco adesso</h2>
+            <p>Funziona nel browser, si installa in un attimo e resta disponibile anche offline.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">Maestro Livio</p>
+      <p>App didattiche italiane, offline e accessibili. Progetti indipendenti di Livio Luppino per la scuola, lo studio e la famiglia.</p>
+    </div>
+
+    <nav aria-label="Collegamenti alle app">
+      <h2>App</h2>
+      <a href="sillabe.html" aria-current="page">Sillabe in Gioco</a>
+      <a href="semantica.html">Semantica in Gioco</a>
+      <a href="ritmolab.html">RitmoLab</a>
+      <a href="subitizing.html">Il colpo d'occhio</a>
+      <a href="cubilab.html">CubiLab 3D</a>
+      <a href="caawriter.html">CAA Writer</a>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Progetto</h2>
+      <a href="../index.html#principles">Principi</a>
+      <a href="../index.html#install">Installazione</a>
+      <a href="../index.html#projects">Altri progetti</a>
+      <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (si apre in una nuova scheda)</span></a>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Livio Luppino. Nomi, contenuti e licenze appartengono ai rispettivi progetti.</p>
+    <p>Nessun cookie, nessuna analitica, nessuna richiesta a servizi esterni.</p>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-label-pause="Pausa animazioni" data-label-play="Riprendi animazioni">Pausa animazioni</button>
+  </div>
+</footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

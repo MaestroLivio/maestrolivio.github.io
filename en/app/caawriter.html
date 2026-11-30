@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>CAA Writer — Maestro Livio</title>
+  <meta name="description" content="Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.">
+  <link rel="canonical" href="https://maestrolivio.github.io/en/app/caawriter.html">
+  <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/caawriter.html">
+  <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/caawriter.html">
+  <link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/caawriter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="Maestro Livio">
+  <meta property="og:title" content="CAA Writer — Maestro Livio">
+  <meta property="og:description" content="Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.">
+  <meta property="og:url" content="https://maestrolivio.github.io/en/app/caawriter.html">
+  <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/caawriter/preview.jpg">
+  <meta property="og:image:alt" content="The CAA Writer editor in the browser, with the toolbar, the writing sheet and the pictogram controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove("no-js");
+    root.classList.add("js");
+    try {
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || "")) return;
+      var q = new URLSearchParams(location.search);
+      var pref = q.get("lang");
+      if (pref === "it" || pref === "en") localStorage.setItem("ml-lang", pref);
+      else pref = localStorage.getItem("ml-lang");
+      var langs = navigator.languages || [];
+      var primary = langs[0] || navigator.language || "en";
+      var italian = /^it(-|$)/i.test(primary);
+      var want = pref || (italian ? "it" : "en");
+      if (want !== "en") location.replace("../../app/caawriter.html" + (location.hash || ""));
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/motion.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CAA Writer",
+  "url": "https://maestrolivio.github.io/CAAWriter/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "it",
+  "description": "Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#top" aria-label="Maestro Livio — didactic apps, back to start">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+        <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+        <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+        <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Maestro Livio</strong>
+        <span>Didactic apps</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#app">Apps</a>
+      <a href="../index.html#principles">Principles</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../index.html#projects">Projects</a>
+      <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="lang-switch" href="../../app/caawriter.html" data-set-lang="it" hreflang="it" lang="it" aria-label="Switch to the Italian version">IT</a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero app-hero">
+      <span class="hero-blob b1" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> AAC word processor in Italian</p>
+          <h1>CAA Writer</h1>
+          <p class="lead">Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">
+              Open app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">
+              Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+          <ul class="hero-facts"><li>Installable PWA</li><li>Offline after the first visit</li><li>No tracking</li></ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="playground app-playground">
+            <span class="doodle doodle-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+            <span class="doodle doodle-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="doodle doodle-squiggle" aria-hidden="true"><svg viewBox="0 0 70 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26c8-20 16 10 24-6s14 12 22-4 10 2 16 0"/></svg></span>
+            <span class="doodle doodle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+            <span class="doodle doodle-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+            <figure class="app-hero-media">
+              <img src="../../assets/apps/caawriter/preview.jpg" alt="The CAA Writer editor in the browser, with the toolbar, the writing sheet and the pictogram controls." width="1200" height="900">
+            </figure>
+            <span class="floating-icon" aria-hidden="true">
+              <img src="../../assets/apps/caawriter/icon.png" alt="" width="64" height="64">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="learn">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> What you learn</p>
+          <h2>Skills and activities</h2>
+        </header>
+
+        <ul class="chips app-chips" style="--accent:#0f766e; --accent-soft:#e2f3f1" aria-label="CAA Writer — at a glance"><li>AAC</li><li>ARASAAC</li><li>Voice reading</li><li>Desktop app</li></ul>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Write with pictograms</h3>
+            <p>Build sentences with text and images, with the AAC bar always within reach.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>ARASAAC pictograms</h3>
+            <p>Search and insert symbols from the ARASAAC library.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Voice reading</h3>
+            <p>Listen to the written text to check it and to communicate.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Printing and layout</h3>
+            <p>Prepare tidy materials to print or project.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Desktop app</h3>
+            <p>Material library, offline search and PDF, DOCX and PPTX export.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="how-it-works">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> How it works</p>
+          <h2>The journey in four steps</h2>
+        </header>
+        <ol class="steps-custom"><li>
+              <span class="step-nr" aria-hidden="true">1</span>
+              <h3>Write or choose pictograms</h3>
+              <p>Type the text or search for ARASAAC symbols.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">2</span>
+              <h3>Lay it out</h3>
+              <p>Arrange text and images on the page.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">3</span>
+              <h3>Listen to the reading</h3>
+              <p>Have the Italian voice read the text.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">4</span>
+              <h3>Print or export</h3>
+              <p>Create the material for your class.</p>
+            </li></ol>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="specs">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Technical sheet</p>
+          <h2>App details</h2>
+        </header>
+        <dl class="app-specs"><dt>Publication</dt>
+          <dd>PWA on GitHub Pages and Tauri desktop app</dd>
+          <dt>License</dt>
+          <dd>Open content, code on GitHub</dd>
+          <dt>Audience</dt>
+          <dd>Kindergarten and primary school, families and professionals</dd>
+          <dt>Skills</dt>
+          <dd>AAC writing, ARASAAC pictograms, layout, export</dd>
+          <dt>Technology</dt>
+          <dd>Web app and Tauri desktop app</dd>
+          <dt>Desktop requirements</dt>
+          <dd>At least 4 GB of RAM</dd>
+          <dt>Exports</dt>
+          <dd>PDF, DOCX and PPTX in the desktop version</dd>
+          <dt>Accessibility</dt>
+          <dd>AAC bar, voice reading, keyboard and screen reader</dd>
+          <dt>Language</dt>
+          <dd>Italian interface with voice</dd></dl>
+        <p class="source-note">Data and features are adapted from the original GitHub repository and refer to the version published in November 2026.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Try CAA Writer now</h2>
+            <p>It runs in the browser, installs in a moment and stays available offline.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">Open app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">Maestro Livio</p>
+      <p>Italian didactic apps, offline and accessible. Independent projects by Livio Luppino for school, study and family.</p>
+    </div>
+
+    <nav aria-label="Links to the apps">
+      <h2>Apps</h2>
+      <a href="sillabe.html">Syllables in Play</a>
+      <a href="semantica.html">Semantics in Play</a>
+      <a href="ritmolab.html">RitmoLab</a>
+      <a href="subitizing.html">The Quick Glance</a>
+      <a href="cubilab.html">CubiLab 3D</a>
+      <a href="caawriter.html" aria-current="page">CAA Writer</a>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="../index.html#principles">Principles</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../index.html#projects">Other projects</a>
+      <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Livio Luppino. Names, content and licences belong to their respective projects.</p>
+    <p>No cookies, no analytics, no requests to external services.</p>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-label-pause="Pause animations" data-label-play="Resume animations">Pause animations</button>
+  </div>
+</footer>
+
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

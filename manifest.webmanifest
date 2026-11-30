@@ -1,7 +1,8 @@
 {
   "name": "Maestro Livio — App didattiche",
   "short_name": "Maestro Livio",
-  "description": "App didattiche italiane, offline e accessibili per la scuola dell'infanzia e primaria.",
+  "description": "Sei app didattiche italiane, offline e accessibili per la scuola dell'infanzia e primaria.",
+  "id": "/",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",

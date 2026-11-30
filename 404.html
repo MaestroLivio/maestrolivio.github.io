@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,89 +8,23 @@
   <meta name="robots" content="noindex">
   <title>Pagina non trovata — Maestro Livio</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css">
-  <style>
-    .error-page {
-      display: grid;
-      place-items: center;
-      min-height: calc(100vh - 160px);
-      padding: 4rem 0;
-      text-align: center;
-    }
-    .error-code {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(5rem, 18vw, 10rem);
-      font-weight: 600;
-      line-height: 0.85;
-      letter-spacing: -0.04em;
-      color: var(--green);
-    }
-    .error-page h1 {
-      margin: 1rem 0 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      letter-spacing: -0.02em;
-    }
-    .error-page p {
-      max-width: 34rem;
-      margin: 1rem auto 0;
-      color: var(--ink-soft);
-    }
-    .error-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 2rem;
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/motion.css">
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Maestro Livio — App didattiche, torna all'inizio">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
-          <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
-          <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
-          <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
-        </svg>
-        <span class="brand-text">
-          <strong>Maestro Livio</strong>
-          <span>App didattiche</span>
-        </span>
-      </a>
-      <nav class="site-nav" aria-label="Navigazione principale">
-        <a href="/#app">Le app</a>
-        <a href="/#principi">Principi</a>
-        <a href="/#installare">Installare</a>
-        <a href="/#progetti">Progetti</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <div class="error-page">
-      <div>
-        <p class="error-code" aria-hidden="true">404</p>
-        <h1>Questa pagina non esiste</h1>
-        <p>Forse il link è vecchio, oppure la pagina è andata offline. Le sei app e tutte le informazioni sono nella pagina principale.</p>
-        <div class="error-actions">
-          <a class="btn btn-primary" href="/">Torna alla home</a>
-          <a class="btn btn-ghost" href="/#app">Vai alle app</a>
-        </div>
-      </div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <main id="main" class="error-page wrap">
+    <span class="doodle doodle-star error-doodle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+    <p class="error-code">404</p>
+    <h1>Questa pagina non c'è.</h1>
+    <p class="error-lead">Forse il link è vecchio o l'indirizzo è scritto male. Torna alla home e scegli un laboratorio.</p>
+    <p class="error-lead" lang="en"><strong>Page not found.</strong> The link may be old or mistyped. Go back home and choose a laboratory.</p>
+    <div class="hero-actions error-actions">
+      <a class="btn btn-primary" href="/">Torna alla home</a>
+      <a class="btn btn-ghost" href="/en/" lang="en">English home</a>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-bottom" style="margin-top:0; border-top:0; padding-top:0;">
-      <p>© 2026 Livio Luppino.</p>
-      <p>Nessun cookie, nessun analytics, nessuna richiesta a servizi esterni.</p>
-    </div>
-  </footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>

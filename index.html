@@ -1,655 +1,537 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="it" class="no-js" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f6f1e7">
-
-  <title>Maestro Livio — Italian didactic apps, offline and accessible</title>
-  <meta name="description" content="Six Italian didactic apps for kindergarten and primary school: Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D and CAA Writer. PWA installable, usable offline, no account and no tracking.">
+  <title>Maestro Livio — App didattiche italiane, offline e accessibili</title>
+  <meta name="description" content="Sei app didattiche italiane per la scuola dell&#x27;infanzia e primaria: Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer. PWA installabili, offline, senza account e senza tracciamento.">
   <link rel="canonical" href="https://maestrolivio.github.io/">
-
+  <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/">
+  <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Maestro Livio">
-  <meta property="og:title" content="Maestro Livio — Italian didactic apps, offline and accessible">
-  <meta property="og:description" content="Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D and CAA Writer: six didactic laboratories to install from the browser and use even without connection.">
+  <meta property="og:title" content="Maestro Livio — App didattiche italiane, offline e accessibili">
+  <meta property="og:description" content="Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer: sei laboratori didattici da installare dal browser e usare anche senza connessione.">
   <meta property="og:url" content="https://maestrolivio.github.io/">
   <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/sillabe/preview.jpg">
-  <meta property="og:image:alt" content="The initial screen of Sillabe in Gioco">
+  <meta property="og:image:alt" content="La schermata iniziale di Sillabe in Gioco">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove("no-js");
+    root.classList.add("js");
+    try {
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || "")) return;
+      var q = new URLSearchParams(location.search);
+      var pref = q.get("lang");
+      if (pref === "it" || pref === "en") localStorage.setItem("ml-lang", pref);
+      else pref = localStorage.getItem("ml-lang");
+      var langs = navigator.languages || [];
+      var primary = langs[0] || navigator.language || "en";
+      var italian = /^it(-|$)/i.test(primary);
+      var want = pref || (italian ? "it" : "en");
+      if (want !== "it") location.replace("en/" + (location.hash || ""));
+    } catch (e) {}
+  })();
+  </script>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/motion.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://maestrolivio.github.io/#website",
-        "url": "https://maestrolivio.github.io/",
-        "name": "Maestro Livio",
-        "description": "Italian didactic apps, offline and accessible for kindergarten and primary school.",
-        "inLanguage": "it"
-      },
-      {
-        "@type": "ItemList",
-        "name": "Italian didactic apps of Maestro Livio",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "WebApplication",
-              "name": "Sillabe in Gioco",
-              "url": "https://maestrolivio.github.io/SillabeInGioco/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Syllable writing laboratory with syllables: 40 levels of phrases, exercises on difficult sounds, Italian voice and printable worksheets."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "WebApplication",
-              "name": "Semantica in Gioco",
-              "url": "https://maestrolivio.github.io/SemanticaInGioco/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Educational environment for lexical and semantic competence from 3 to 11 years: 289 illustrated concepts, CAA, Italian voice and adaptive paths."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "WebApplication",
-              "name": "RitmoLab",
-              "url": "https://maestrolivio.github.io/RitmoLab/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Music laboratory for primary school: score editor, body percussion, Orff instrumentation and Kodály solfeggio in 88 levels."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "WebApplication",
-              "name": "Il colpo d'occhio — Subitizing 0–100",
-              "url": "https://maestrolivio.github.io/subitizing/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Subitizing and math facts up to 100: three ten-minute video lessons, eight clips and two games to recognize quantities without counting."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "WebApplication",
-              "name": "CubiLab 3D",
-              "url": "https://maestrolivio.github.io/CubiLab/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Three-dimensional mathematical laboratory with interlocking cubes: quantities, operations, area, volume and division with remainder on a 3D desk."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "WebApplication",
-              "name": "CAA Writer",
-              "url": "https://maestrolivio.github.io/CAAWriter/",
-              "applicationCategory": "EducationalApplication",
-              "operatingSystem": "Web",
-              "inLanguage": "it",
-              "description": "Italian CAA word processor: writing, layout, printing and ARASAAC pictograms in the browser, with desktop app for material library and exports."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://maestrolivio.github.io/#website",
+      "url": "https://maestrolivio.github.io/",
+      "name": "Maestro Livio",
+      "description": "Sei app didattiche italiane per la scuola dell'infanzia e primaria: Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer. PWA installabili, offline, senza account e senza tracciamento.",
+      "inLanguage": "it",
+      "publisher": {
+        "@type": "Person",
+        "name": "Livio Luppino"
       }
-    ]
-  }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Maestro Livio — App didattiche italiane, offline e accessibili",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Sillabe in Gioco",
+            "url": "https://maestrolivio.github.io/SillabeInGioco/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli di frasi, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività generate."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Semantica in Gioco",
+            "url": "https://maestrolivio.github.io/SemanticaInGioco/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Immagini, suoni e relazioni per capire, categorizzare, descrivere e raccontare. Venti moduli didattici, 289 concetti illustrati con pittogrammi ARASAAC e una barra CAA sempre disponibile, dai 3 agli 11 anni."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "name": "RitmoLab",
+            "url": "https://maestrolivio.github.io/RitmoLab/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli, 48 ritmici e 40 melodici. Con dettato, metronomo, base MIDI e 39 campioni inclusi."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Il colpo d'occhio",
+            "url": "https://maestrolivio.github.io/subitizing/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Tre videolezioni da dieci minuti e sei moduli ciascuna, da 0–20 in prima a 0–50 e 0–100 in seconda, con otto clip dei passaggi chiave. I giochi «Allena il flash» e «Indovinelli» allenano il riconoscimento delle quantità senza contare uno a uno."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebApplication",
+            "name": "CubiLab 3D",
+            "url": "https://maestrolivio.github.io/CubiLab/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Impara la matematica costruendo: cubi con pioli e fori si incastrano su un tavolo 3D, con griglie modificabili e attività su quantità, addizioni, moltiplicazioni, area, volume e divisione con resto. Funziona con mouse, penna e touch su LIM, tablet e Chromebook, e salva le scene sul dispositivo."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebApplication",
+            "name": "CAA Writer",
+            "url": "https://maestrolivio.github.io/CAAWriter/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "description": "Scrivi e comunica con i pittogrammi: testo e impaginazione nel browser, pittogrammi ARASAAC, lettura vocale e stampa. La versione web dichiara ciò che il browser non può fare; l'app desktop Tauri aggiunge libreria di materiali, ricerca offline ed esportazioni PDF, DOCX e PPTX, ed è pensata anche per computer con 4 GB di RAM."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
-
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Vai al contenuto</a>
 
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Maestro Livio — didactic apps, return to start">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
-          <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
-          <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
-          <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
-        </svg>
-        <span class="brand-text">
-          <strong>Maestro Livio</strong>
-          <span>App didattiche</span>
-        </span>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Maestro Livio — app didattiche, torna all&#x27;inizio">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+        <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+        <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+        <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Maestro Livio</strong>
+        <span>App didattiche</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="#app">App</a>
+      <a href="#principles">Principi</a>
+      <a href="#install">Installazione</a>
+      <a href="#projects">Progetti</a>
+      <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(si apre in una nuova scheda)</span>
       </a>
+    </nav>
 
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#app">Apps</a>
-        <a href="#principles">Principles</a>
-        <a href="#install">Install</a>
-        <a href="#projects">Projects</a>
-        <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
-          GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          <span class="sr-only">(opens in new tab)</span>
-        </a>
-        <a class="lang-switch" href="?it" aria-label="Italian version">IT</a>
-      </nav>
+    <div class="header-tools">
+      <a class="lang-switch" href="en/" data-set-lang="en" hreflang="en" lang="en" aria-label="Passa alla versione inglese">EN</a>
     </div>
-  </header>
+  </div>
+</header>
 
   <main id="main">
     <section class="hero">
+      <span class="hero-blob b1" aria-hidden="true"></span>
+      <span class="hero-blob b2" aria-hidden="true"></span>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span> Italian didactics, inside and outside the class</p>
-          <h1>Learning by playing, <span class="mark">even without connection</span>.</h1>
-          <p class="lead">Six didactic environments for kindergarten and primary school: reading-writing, semantic competence, musical education, mathematics, solid geometry and CAA. Installable from the browser, work offline and keep data on the device.</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> Didattica italiana, dentro e fuori la classe</p>
+          <h1>Imparare giocando, <span class="mark">anche senza connessione</span>.</h1>
+          <p class="lead">Sei ambienti didattici per la scuola dell'infanzia e primaria: lettoscrittura, competenza semantica, educazione musicale, matematica, geometria solida e CAA. Si installano dal browser, funzionano offline e tengono i dati sul dispositivo.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#app">
-              Discover the apps
+            <a class="btn btn-primary" href="#app" data-confetti>
+              Scopri le app
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
-              Code on GitHub
+              Codice su GitHub
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              <span class="sr-only">(opens in new tab)</span>
+              <span class="sr-only">(si apre in una nuova scheda)</span>
             </a>
           </div>
           <ul class="hero-facts">
-            <li>PWA installable</li>
-            <li>Offline after first visit</li>
-            <li>No tracking</li>
+            <li>PWA installabile</li><li>Offline dopo la prima visita</li><li>Nessun tracciamento</li>
           </ul>
         </div>
 
         <div class="hero-art">
-          <div class="stage">
-            <span class="badge badge-1" aria-hidden="true">PWA</span>
-            <span class="badge badge-2" aria-hidden="true">Offline</span>
-            <span class="badge badge-3" aria-hidden="true">Accessible</span>
-
-            <figure class="tile tile-a">
-              <img src="assets/apps/sillabe/preview.jpg" alt="" width="512" height="512">
+          <div class="playground">
+            <span class="doodle doodle-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+            <span class="doodle doodle-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="doodle doodle-squiggle" aria-hidden="true"><svg viewBox="0 0 70 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26c8-20 16 10 24-6s14 12 22-4 10 2 16 0"/></svg></span>
+            <span class="doodle doodle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+            <span class="doodle doodle-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+            <div class="stage">
+              <span class="badge badge-1" aria-hidden="true">PWA</span>
+              <span class="badge badge-2" aria-hidden="true">Offline</span>
+              <span class="badge badge-3" aria-hidden="true">Accessibile</span>
+              <figure class="tile tile-a">
+              <img src="assets/apps/sillabe/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>Sillabe</figcaption>
             </figure>
             <figure class="tile tile-b">
-              <img src="assets/apps/semantica/preview.jpg" alt="" width="512" height="512">
+              <img src="assets/apps/semantica/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>Semantica</figcaption>
             </figure>
             <figure class="tile tile-c">
-              <img src="assets/apps/ritmolab/preview.jpg" alt="" width="512" height="512">
+              <img src="assets/apps/ritmolab/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>RitmoLab</figcaption>
             </figure>
             <figure class="tile tile-d">
-              <img src="assets/apps/subitizing/preview.jpg" alt="" width="512" height="512">
+              <img src="assets/apps/subitizing/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>Subitizing</figcaption>
             </figure>
             <figure class="tile tile-e">
-              <img src="assets/apps/cubilab/preview.jpg" alt="" width="512" height="512">
+              <img src="assets/apps/cubilab/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>CubiLab</figcaption>
             </figure>
             <figure class="tile tile-f">
-              <img src="assets/apps/caawriter/preview.jpg" alt="" width="512" height="512">
+              <img src="assets/apps/caawriter/preview.jpg" alt="" width="512" height="512" loading="lazy">
               <figcaption>CAA Writer</figcaption>
             </figure>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track"><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Sillabe in Gioco</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Semantica in Gioco</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>RitmoLab</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Il colpo d'occhio</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>CubiLab 3D</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>CAA Writer</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Scuola dell'infanzia</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Primaria</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Offline</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Accessibile</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Sillabe in Gioco</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Semantica in Gioco</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>RitmoLab</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Il colpo d'occhio</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>CubiLab 3D</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>CAA Writer</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Scuola dell'infanzia</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Primaria</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Offline</span><span class="marquee__item"><span class="marquee__dot" aria-hidden="true"></span>Accessibile</span></div>
+    </div>
+
     <section class="section apps" id="app">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow"><span aria-hidden="true"></span> The apps</p>
-          <h2>Six laboratories, one way of learning</h2>
-          <p class="section-lead">Every project arises from a concrete classroom need and is published as a PWA on GitHub Pages. Code, documentation and releases live in the original repository of each app.</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> Le app</p>
+          <h2>Sei laboratori, un solo modo di imparare</h2>
+          <p class="section-lead">Ogni progetto nasce da un bisogno concreto in classe ed è pubblicato come PWA su GitHub Pages. Codice, documentazione e release vivono nel repository originale di ciascuna app.</p>
         </header>
 
-        <!-- Download section -->
-        <section class="download-section" id="download">
-          <div class="wrap">
-            <header class="section-head" style="margin-bottom: 2rem;">
-              <p class="eyebrow" style="color: var(--terracotta);"><span aria-hidden="true"></span> Download</h2>
-              <h2>Get the right version for your device</h2>
-              <p>Choose the installation method that best fits your device and workflow. All apps are Progressive Web Apps (PWA) that work offline after the first visit.</p>
-            </header>
+        <section class="download-section" id="download" aria-labelledby="download-title">
+          <header class="section-head download-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> Scarica e installa</p>
+            <h2 id="download-title">La versione giusta per il tuo dispositivo</h2>
+            <p class="section-lead">Scegli come installare le app. Sono tutte PWA: si aprono nel browser e, se vuoi, diventano applicazioni con icona e finestra propria. Dopo la prima visita funzionano anche senza connessione.</p>
+          </header>
 
-            <div class="download-grid">
-              <!-- Windows card -->
-              <div class="download-card" id="win-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
-                <h3>Windows</h3>
-                <p>Install as PWA on Windows 10/11 via Edge or Chrome</p>
-                <details class="download-details">
-                  <summary>Step-by-step instructions</summary>
-                  <ol>
-                    <li>Open the app in Edge or Chrome</li>
-                    <li>Click the install icon in the address bar</li>
-                    <li>Confirm installation to your desktop</li>
-                  </ol>
-                </details>
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on Windows">
-                  Install PWA
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
-                  GitHub Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
+          <p class="download-reco" data-os-reco aria-live="polite"
+             data-os-windows="Hai Windows: installa le app come PWA con Edge o Chrome. Per CAA Writer c&#x27;è anche l&#x27;app desktop."
+             data-os-macos="Hai macOS: usa Safari (File → Aggiungi al Dock) o Chrome per installare le PWA."
+             data-os-linux="Hai Linux: usa Chrome, Edge o Firefox e installa la PWA dalla barra degli indirizzi."
+             data-os-ios="Hai iPhone o iPad: apri l&#x27;app in Safari e scegli Condividi → Aggiungi alla schermata Home."
+             data-os-android="Hai Android: apri l&#x27;app in Chrome e tocca Installa."
+             data-os-web="Scegli il tuo dispositivo qui sotto: le istruzioni sono diverse per ogni sistema.">
+            <span class="download-reco__dot" aria-hidden="true"></span>
+            <span data-os-reco-text>Rileviamo il tuo dispositivo…</span>
+          </p>
 
-              <!-- macOS card -->
-              <div class="download-card" id="mac-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
+          <div class="download-grid" data-reco-label="Consigliato per te">
+            <article class="download-card" id="win-card" data-os="windows">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></div>
+                <h3>Windows 10/11</h3>
+                <p>Installa le app come PWA con Edge o Chrome.</p>
+                <details class="download-details"><summary>Come si fa</summary><ol><li>Apri l'app in Edge o Chrome.</li><li>Clicca l'icona di installazione nella barra degli indirizzi.</li><li>Conferma: l'app compare nel menu Start e sul desktop.</li></ol></details>
+                <a class="btn btn-primary btn-sm" href="#install">Vedi i passaggi</a>
+                
+              </article>
+              <article class="download-card" id="mac-card" data-os="macos">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
                 <h3>macOS</h3>
-                <p>Install as PWA on macOS via Safari or Chrome</p>
-                <details class="download-details">
-                  <summary>Step-by-step instructions</summary>
-                  <ol>
-                    <li>Open the app in Safari or Chrome</li>
-                    <li>Choose File → Add to Dock (Safari) or click the install icon (Chrome)</li>
-                    <li>The app appears in your Dock and Applications folder</li>
-                  </ol>
-                </details>
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on macOS">
-                  Install PWA
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
-                  GitHub Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-
-              <!-- Linux card -->
-              <div class="download-card" id="linux-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
+                <p>Installa le app come PWA con Safari o Chrome.</p>
+                <details class="download-details"><summary>Come si fa</summary><ol><li>Apri l'app in Safari o Chrome.</li><li>Safari: File → Aggiungi al Dock. Chrome: icona di installazione nella barra degli indirizzi.</li><li>L'app compare nel Dock e nella cartella Applicazioni.</li></ol></details>
+                <a class="btn btn-primary btn-sm" href="#install">Vedi i passaggi</a>
+                
+              </article>
+              <article class="download-card" id="linux-card" data-os="linux">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
                 <h3>Linux</h3>
-                <p>Install as PWA on Linux via Chrome, Edge, or Firefox</p>
-                <details class="download-details">
-                  <summary>Step-by-step instructions</summary>
-                  <ol>
-                    <li>Open the app in your browser</li>
-                    <li>Look for the install icon in the address bar</li>
-                    <li>Click to install as a native app</li>
-                  </ol>
-                </details>
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Install Sillabe in Gioco PWA on Linux">
-                  Install PWA
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">
-                  GitHub Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-
-              <!-- iOS card -->
-              <div class="download-card" id="ios-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
-                <h3>iPhone & iPad</h3>
-                <p>Add to Home Screen as a native app</p>
-                <details class="download-details">
-                  <summary>Step-by-step instructions</summary>
-                  <ol>
-                    <li>Open the app in Safari</li>
-                    <li>Tap the Share button (square with arrow)</li>
-                    <li>Select "Add to Home Screen"</li>
-                    <li>Tap "Add" in the top right</li>
-                  </ol>
-                </details>
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Add Sillabe in Gioco to iOS Home Screen">
-                  Add to Home Screen
-                </a>
-              </div>
-
-              <!-- Android card -->
-              <div class="download-card" id="android-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
+                <p>Installa le app come PWA con Chrome, Edge o Firefox.</p>
+                <details class="download-details"><summary>Come si fa</summary><ol><li>Apri l'app nel browser.</li><li>Cerca l'icona di installazione nella barra degli indirizzi.</li><li>Conferma per installare l'app.</li></ol></details>
+                <a class="btn btn-primary btn-sm" href="#install">Vedi i passaggi</a>
+                
+              </article>
+              <article class="download-card" id="ios-card" data-os="ios">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+                <h3>iPhone e iPad</h3>
+                <p>Aggiungi l'app alla schermata Home, come un'app nativa.</p>
+                <details class="download-details"><summary>Come si fa</summary><ol><li>Apri l'app in Safari.</li><li>Tocca Condividi (il quadrato con la freccia).</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi» in alto a destra.</li></ol></details>
+                <a class="btn btn-primary btn-sm" href="#install">Vedi i passaggi</a>
+                
+              </article>
+              <article class="download-card" id="android-card" data-os="android">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M8 4l2 3M16 4l-2 3M9 11h.01M15 11h.01"/></svg></div>
                 <h3>Android</h3>
-                <p>Add to Home Screen as a native app</p>
-                <details class="download-details">
-                  <summary>Step-by-step instructions</summary>
-                  <ol>
-                    <li>Open the app in Chrome</li>
-                    <li>Tap the install icon in the address bar</li>
-                    <li>Confirm installation</li>
-                  </ol>
-                </details>
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" aria-label="Add Sillabe in Gioco to Android Home Screen">
-                  Install PWA
-                </a>
-              </div>
-
-              <!-- CAA Writer desktop card -->
-              <div class="download-card" id="caa-card">
-                <div class="download-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 48px; height: 48px; color: #a94f2a;"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </div>
+                <p>Aggiungi l'app alla schermata Home, come un'app nativa.</p>
+                <details class="download-details"><summary>Come si fa</summary><ol><li>Apri l'app in Chrome.</li><li>Tocca l'icona di installazione nella barra degli indirizzi.</li><li>Conferma l'installazione.</li></ol></details>
+                <a class="btn btn-primary btn-sm" href="#install">Vedi i passaggi</a>
+                
+              </article>
+              <article class="download-card" id="caa-card" data-os="caa">
+                <div class="download-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
                 <h3>CAA Writer Desktop</h3>
-                <p>Tauri desktop app with material library, offline search and exports (PDF, DOCX, PPTX)</p>
-                <p>Requires 4 GB RAM minimum</p>
-                <a class="btn btn-primary btn-sm" href="https://github.com/MaestroLivio/caa-writer/releases" target="_blank" rel="noopener">
-                  Download desktop app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">
-                  GitHub Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <p class="download-note" style="margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.82rem;">
-              All apps are Progressive Web Apps (PWA): they open in the browser and can be installed to the desktop. 
-              iPhone/iPad: Use Safari → Share → Add to Home Screen.
-              Android: Use Chrome → Install icon in address bar.
-              CAA Writer has a dedicated Tauri desktop application.
-            </p>
+                <p>App desktop Tauri con libreria di materiali, ricerca offline ed esportazioni PDF, DOCX e PPTX. Richiede almeno 4 GB di RAM.</p>
+                
+                <a class="btn btn-primary btn-sm" href="https://github.com/MaestroLivio/caa-writer/releases" target="_blank" rel="noopener">Scarica per il tuo sistema</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </article>
           </div>
+
+          <p class="download-note">Le app sono PWA: si aprono nel browser e si installano sul dispositivo. iPhone/iPad: Safari → Condividi → Aggiungi alla schermata Home. Android: Chrome → icona Installa. CAA Writer ha anche un'app desktop dedicata.</p>
         </section>
 
         <div class="app-grid">
           <article class="app-card reveal" style="--accent:#2b6ca8; --accent-soft:#e8f1f9">
-            <div class="shot">
+            <a class="shot" href="app/sillabe.html" aria-label="Scopri Sillabe in Gioco">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/SillabeInGioco</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/sillabe/preview.jpg" alt="The initial screen of Sillabe in Gioco with the menu of didactic paths." width="1400" height="1070" loading="lazy">
+                <img src="assets/apps/sillabe/preview.jpg" alt="La schermata iniziale di Sillabe in Gioco con il menu dei percorsi didattici." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/sillabe/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>Sillabe in Gioco</h3>
-                  <p class="tagline">Writing laboratory</p>
+                  <h3><a href="app/sillabe.html">Sillabe in Gioco</a></h3>
+                  <p class="tagline">Laboratorio di scrittura</p>
                 </div>
               </div>
-              <p class="card-desc">Compose phrases by dragging syllable tiles, with Italian voice, illustrations and exercises. Forty levels of phrases, 100+ exercises on sounds and syllables and the «Syllable Journey» with over 1,900 generated activities.</p>
-              <ul class="chips" aria-label="Sillabe in Gioco in summary">
-                <li>40 levels</li>
-                <li>1.900+ exercises</li>
-                <li>Italian voice</li>
-                <li>Printable worksheets</li>
-              </ul>
+              <p class="card-desc">Componi frasi trascinando le tessere delle sillabe, con voce italiana, illustrazioni ed esercizi. Quaranta livelli, oltre 100 esercizi sui suoni difficili e il «Viaggio tra le sillabe» con più di 1.900 attività.</p>
+              <ul class="chips" aria-label="Sillabe in Gioco — in sintesi"><li>40 livelli</li><li>1.900+ esercizi</li><li>Voce italiana</li><li>Schede stampabili</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener" aria-label="Open the app: Sillabe in Gioco (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener" aria-label="GitHub repository of Sillabe in Gioco (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener" aria-label="Apri app: Sillabe in Gioco (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/sillabe.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/SillabeInGioco" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
-
           <article class="app-card reveal" style="--accent:#a94f2a; --accent-soft:#f8ebe3">
-            <div class="shot">
+            <a class="shot" href="app/semantica.html" aria-label="Scopri Semantica in Gioco">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/SemanticaInGioco</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/semantica/preview.jpg" alt="The welcome screen of Semantica in Gioco with the creation of a pseudonym profile." width="1400" height="980" loading="lazy">
+                <img src="assets/apps/semantica/preview.jpg" alt="La schermata di benvenuto di Semantica in Gioco con la creazione di un profilo pseudonimo." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/semantica/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>Semantica in Gioco</h3>
-                  <p class="tagline">A words atlas</p>
+                  <h3><a href="app/semantica.html">Semantica in Gioco</a></h3>
+                  <p class="tagline">Atlante delle parole</p>
                 </div>
               </div>
-              <p class="card-desc">Images, sounds and typized relationships to understand, categorize, describe and tell. Twenty didactic modules, 289 illustrated concepts with ARASAAC pictograms and a CAA bar always available, from 3 to 11 years.</p>
-              <ul class="chips" aria-label="Semantica in Gioco in summary">
-                <li>20 modules</li>
-                <li>289 concepts</li>
-                <li>CAA</li>
-                <li>3–11 years</li>
-              </ul>
+              <p class="card-desc">Immagini, suoni e relazioni per capire, categorizzare, descrivere e raccontare. Venti moduli, 289 concetti illustrati con pittogrammi ARASAAC e una barra CAA sempre disponibile, dai 3 agli 11 anni.</p>
+              <ul class="chips" aria-label="Semantica in Gioco — in sintesi"><li>20 moduli</li><li>289 concetti</li><li>CAA</li><li>3–11 anni</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SemanticaInGioco/" target="_blank" rel="noopener" aria-label="Open the app: Semantica in Gioco (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/SemanticaInGioco" target="_blank" rel="noopener" aria-label="GitHub repository of Semantica in Gioco (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/SemanticaInGioco/" target="_blank" rel="noopener" aria-label="Apri app: Semantica in Gioco (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/semantica.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/SemanticaInGioco" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
-
           <article class="app-card reveal" style="--accent:#63458f; --accent-soft:#f0ebf7">
-            <div class="shot">
+            <a class="shot" href="app/ritmolab.html" aria-label="Scopri RitmoLab">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/RitmoLab</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/ritmolab/preview.jpg" alt="The main screen of RitmoLab with the score editor and musical levels." width="1280" height="800" loading="lazy">
+                <img src="assets/apps/ritmolab/preview.jpg" alt="La schermata principale di RitmoLab con l'editor di partitura e i livelli musicali." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/ritmolab/icon.svg" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>RitmoLab</h3>
-                  <p class="tagline">Music laboratory</p>
+                  <h3><a href="app/ritmolab.html">RitmoLab</a></h3>
+                  <p class="tagline">Laboratorio musicale</p>
                 </div>
               </div>
-              <p class="card-desc">Score editor, body percussion, Orff instrumentation and Kodály solfeggio in eighty-eight levels, forty-eight rhythmic and forty melodic. With dictation, metronome, MIDI accompaniment and thirty-nine included samples.</p>
-              <ul class="chips" aria-label="RitmoLab in summary">
-                <li>88 levels</li>
-                <li>Body percussion</li>
-                <li>Orff and Kodály</li>
-                <li>39 samples</li>
-              </ul>
+              <p class="card-desc">Editor di partitura, body percussion, strumentario Orff e solfeggio Kodály in 88 livelli. Con dettato, metronomo, base MIDI e 39 campioni inclusi.</p>
+              <ul class="chips" aria-label="RitmoLab — in sintesi"><li>88 livelli</li><li>Body percussion</li><li>Orff e Kodály</li><li>39 campioni</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener" aria-label="Open the app: RitmoLab (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/RitmoLab" target="_blank" rel="noopener" aria-label="GitHub repository of RitmoLab (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener" aria-label="Apri app: RitmoLab (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/ritmolab.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/RitmoLab" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
-
           <article class="app-card reveal" style="--accent:#8a6208; --accent-soft:#f8f0dc">
-            <div class="shot">
+            <a class="shot" href="app/subitizing.html" aria-label="Scopri Il colpo d'occhio">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/subitizing</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/subitizing/preview.jpg" alt="The initial screen of «Il colpo d'occhio», with the title and the invitation to start from the 0–20 lesson." width="1100" height="780" loading="lazy">
+                <img src="assets/apps/subitizing/preview.jpg" alt="La schermata iniziale de «Il colpo d'occhio», con il titolo e l'invito a partire dalla lezione 0–20." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/subitizing/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>Il colpo d'occhio</h3>
+                  <h3><a href="app/subitizing.html">Il colpo d'occhio</a></h3>
                   <p class="tagline">Subitizing 0–100</p>
                 </div>
               </div>
-              <p class="card-desc">Three ten-minute video lessons and six modules each, from 0–20 in first grade to 0–50 and 0–100 in second grade, with eight clips of key passages. The games «Train the Flash» and «Riddles» train quantity recognition without counting one by one.</p>
-              <ul class="chips" aria-label="Il colpo d'occhio in summary">
-                <li>3 video lessons</li>
-                <li>0–100</li>
-                <li>8 clips</li>
-                <li>2 games</li>
-              </ul>
+              <p class="card-desc">Tre videolezioni da dieci minuti, da 0–20 in prima a 0–50 e 0–100 in seconda, con otto clip dei passaggi chiave. I giochi «Allena il flash» e «Indovinelli» allenano lo sguardo.</p>
+              <ul class="chips" aria-label="Il colpo d'occhio — in sintesi"><li>3 videolezioni</li><li>0–100</li><li>8 clip</li><li>2 giochi</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener" aria-label="Open the app: Il colpo d'occhio (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/subitizing" target="_blank" rel="noopener" aria-label="GitHub repository of Subitizing (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener" aria-label="Apri app: Il colpo d'occhio (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/subitizing.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/subitizing" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
-
           <article class="app-card reveal" style="--accent:#1d6f96; --accent-soft:#e5f2f8">
-            <div class="shot">
+            <a class="shot" href="app/cubilab.html" aria-label="Scopri CubiLab 3D">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/CubiLab</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/cubilab/preview.jpg" alt="The 3D desk of CubiLab with an interlocking cubes construction and the tool bar." width="1400" height="1000" loading="lazy">
+                <img src="assets/apps/cubilab/preview.jpg" alt="Il tavolo 3D di CubiLab con una costruzione di cubi incastrabili e la barra degli strumenti." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/cubilab/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>CubiLab 3D</h3>
-                  <p class="tagline">3D mathematics laboratory</p>
+                  <h3><a href="app/cubilab.html">CubiLab 3D</a></h3>
+                  <p class="tagline">Laboratorio matematico 3D</p>
                 </div>
               </div>
-              <p class="card-desc">Learn mathematics by building: cubes with pegs and holes interlock on a 3D desk, with modifiable grids and activities on quantities, additions, multiplications, area, volume and division with remainder. Works with mouse, pen and touch on LIM, tablet and Chromebook, with scenes saved on the device.</p>
-              <ul class="chips" aria-label="CubiLab 3D in summary">
-                <li>Interlocking cubes</li>
-                <li>3D desk</li>
-                <li>Mathematical activities</li>
-                <li>Offline</li>
-              </ul>
+              <p class="card-desc">Cubi con pioli e fori si incastrano su un tavolo 3D: quantità, addizioni, moltiplicazioni, area, volume e divisione con resto. Mouse, penna e touch su LIM, tablet e Chromebook.</p>
+              <ul class="chips" aria-label="CubiLab 3D — in sintesi"><li>Cubi incastrabili</li><li>Tavolo 3D</li><li>Attività matematiche</li><li>Offline</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/CubiLab/" target="_blank" rel="noopener" aria-label="Open the app: CubiLab 3D (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/CubiLab" target="_blank" rel="noopener" aria-label="GitHub repository of CubiLab 3D (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/CubiLab/" target="_blank" rel="noopener" aria-label="Apri app: CubiLab 3D (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/cubilab.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/CubiLab" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
-
           <article class="app-card reveal" style="--accent:#0f766e; --accent-soft:#e2f3f1">
-            <div class="shot">
+            <a class="shot" href="app/caawriter.html" aria-label="Scopri CAA Writer">
               <div class="shot-bar" aria-hidden="true">
                 <span class="dots"><i></i><i></i><i></i></span>
                 <span class="url">maestrolivio.github.io/CAAWriter</span>
               </div>
               <div class="shot-img">
-                <img src="assets/apps/caawriter/preview.jpg" alt="The CAA Writer editor in the browser, with the toolbar, the writing sheet and the pictogram controls." width="1400" height="1000" loading="lazy">
+                <img src="assets/apps/caawriter/preview.jpg" alt="L'editor di CAA Writer nel browser, con la barra degli strumenti, il foglio di scrittura e i controlli dei pittogrammi." width="1400" height="1000" loading="lazy">
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div class="card-head">
                 <img class="app-icon" src="assets/apps/caawriter/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div>
-                  <h3>CAA Writer</h3>
-                  <p class="tagline">CAA word processor in Italian</p>
+                  <h3><a href="app/caawriter.html">CAA Writer</a></h3>
+                  <p class="tagline">Videoscrittore CAA in italiano</p>
                 </div>
               </div>
-              <p class="card-desc">Write and communicate with pictograms: text and layout in the browser, ARASAAC pictograms, vocal reading and printing. The web version declares what the browser cannot do; the Tauri desktop app adds material library, offline search and PDF, DOCX and PPTX exports, and is also designed for computers with 4 GB of RAM.</p>
-              <ul class="chips" aria-label="CAA Writer in summary">
-                <li>CAA</li>
-                <li>ARASAAC</li>
-                <li>Vocal reading</li>
-                <li>Desktop app</li>
-              </ul>
+              <p class="card-desc">Scrivi e comunica con i pittogrammi: testo e impaginazione nel browser, pittogrammi ARASAAC, lettura vocale e stampa. L'app desktop aggiunge libreria, ricerca offline ed esportazioni.</p>
+              <ul class="chips" aria-label="CAA Writer — in sintesi"><li>CAA</li><li>ARASAAC</li><li>Lettura vocale</li><li>App desktop</li></ul>
               <div class="card-links">
-                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener" aria-label="Open the app: CAA Writer (new tab)">
-                  Open app
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener" aria-label="GitHub repository of CAA Writer (new tab)">
-                  Repository
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
+                <a class="btn btn-primary btn-sm" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener" aria-label="Apri app: CAA Writer (si apre in una nuova scheda)">Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="link-quiet" href="app/caawriter.html">Scopri</a>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="source-note" style="margin-top: 2rem; color: var(--muted); font-size: 0.78rem;">
-          Descriptions, numbers and features are adapted from the original GitHub repositories and refer to the versions published in November 2026.
-        </p>
+        <p class="source-note">Descrizioni, numeri e funzioni sono adattati dai repository GitHub originali e si riferiscono alle versioni pubblicate a novembre 2026.</p>
       </div>
     </section>
 
     <section class="section principles" id="principles">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow"><span aria-hidden="true"></span> Principles</p>
-          <h2>Choices that show in use</h2>
-          <p class="section-lead">Not only functions: the way an app behaves with its user, with the network and with data is part of the didactic project.</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> Principi</p>
+          <h2>Scelte che si vedono nell'uso</h2>
+          <p class="section-lead">Non solo funzioni: il modo in cui un'app si comporta con chi la usa, con la rete e con i dati fa parte del progetto didattico.</p>
         </header>
-
         <ul class="principles-grid">
           <li class="principle reveal">
-            <span class="p-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
-            </span>
-            <h3>Really offline</h3>
-            <p>A service worker conserves the app and materials: after the first visit no connection is needed, not even in the classroom or laboratory.</p>
+            <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span>
+            <h3>Davvero offline</h3>
+            <p>Un service worker conserva l'app e i materiali: dopo la prima visita non serve la connessione, nemmeno in classe o in laboratorio.</p>
           </li>
           <li class="principle reveal">
-            <span class="p-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M6.5 10H12h5.5"/></svg>
-            </span>
-            <h3>Project accessibility</h3>
-            <p>Keyboard, screen readers, contrast, scalable texts and respect of «reduce motion». Where needed, CAA is part of the interface.</p>
+            <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M6.5 10H12h5.5"/></svg></span>
+            <h3>Accessibilità di progetto</h3>
+            <p>Tastiera, screen reader, contrasto, testi scalabili e rispetto di «riduci movimento». Dove serve, la CAA fa parte dell'interfaccia.</p>
           </li>
           <li class="principle reveal">
-            <span class="p-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <h3>Data on the device</h3>
-            <p>No accounts, analytics or advertising. Pseudonym profiles, progress and personalizations remain in the browser or in the app folder.</p>
+            <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Dati sul dispositivo</h3>
+            <p>Nessun account, nessuna analitica, nessuna pubblicità. Profili pseudonimi, progressi e personalizzazioni restano nel browser o nella cartella dell'app.</p>
           </li>
           <li class="principle reveal">
-            <span class="p-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>
-            </span>
-            <h3>Transparent projects</h3>
-            <p>Code, didactic contents and project choices are public on GitHub, with licenses, attributions and limits declared.</p>
+            <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+            <h3>Progetti trasparenti</h3>
+            <p>Codice, contenuti didattici e scelte di progetto sono pubblici su GitHub, con licenze, attribuzioni e limiti dichiarati.</p>
           </li>
         </ul>
       </div>
@@ -659,31 +541,30 @@
       <div class="wrap">
         <div class="install-panel reveal">
           <div class="install-copy">
-            <p class="eyebrow"><span aria-hidden="true"></span> Install</p>
-            <h2>From browser to desk in three steps</h2>
-            <p>All six apps are PWA: they open immediately and, if you want, become stand-alone applications with their icon and window.</p>
+            <p class="eyebrow"><span aria-hidden="true"></span> Installazione</p>
+            <h2>Dal browser alla scrivania in tre passi</h2>
+            <p>Tutte e sei le app sono PWA: si aprono subito e, se vuoi, diventano applicazioni autonome con icona e finestra propria.</p>
           </div>
-
           <ol class="steps">
             <li>
               <span class="step-n" aria-hidden="true">1</span>
               <div>
-                <h3>Open the app</h3>
-                <p>Choose a laboratory and open it in the browser, also from a tablet or the LIM.</p>
+                <h3>Apri l'app</h3>
+                <p>Scegli un laboratorio e aprilo nel browser, anche da tablet o LIM.</p>
               </div>
             </li>
             <li>
               <span class="step-n" aria-hidden="true">2</span>
               <div>
-                <h3>Install</h3>
-                <p>In Chrome or Edge use the installation icon in the address bar. On Safari: File → Add to Dock; on iPhone and iPad: Share → Add to Home Screen.</p>
+                <h3>Installa</h3>
+                <p>In Chrome o Edge usa l'icona di installazione nella barra degli indirizzi. Su Safari: File → Aggiungi al Dock; su iPhone e iPad: Condividi → Aggiungi alla schermata Home.</p>
               </div>
             </li>
             <li>
               <span class="step-n" aria-hidden="true">3</span>
               <div>
-                <h3>Work offline</h3>
-                <p>From the second opening the app starts without network. Progress remains on the device.</p>
+                <h3>Lavora offline</h3>
+                <p>Dalla seconda apertura l'app parte senza rete. I progressi restano sul dispositivo.</p>
               </div>
             </li>
           </ol>
@@ -694,259 +575,77 @@
     <section class="section projects" id="projects">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow"><span aria-hidden="true"></span> Other projects</p>
-          <h2>Beyond the browser apps</h2>
-          <p class="section-lead">Some ideas live as desktop applications or are under active development. Even here code and documentation are open.</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> Altri progetti</p>
+          <h2>Oltre le app del browser</h2>
+          <p class="section-lead">Alcune idee vivono come applicazioni desktop o sono in sviluppo attivo. Anche qui codice e documentazione sono aperti.</p>
         </header>
-
         <ul class="project-list">
           <li class="reveal">
             <div class="project-main">
               <h3>Lumeria</h3>
-              <p>Educational 3D game in Italian for children 5–7 years: 100 missions in 10 regions, no combat or timer, offline and with gamepad as primary input. Developed with Godot 4.7.</p>
+              <p>Gioco educativo 3D in italiano per bambini dai 5 ai 7 anni: 100 missioni in 10 regioni, senza combattimenti né timer, offline e con il gamepad come input principale. Sviluppato con Godot 4.7.</p>
             </div>
             <span class="project-tag">Desktop · Godot</span>
-            <a class="link-quiet" href="https://github.com/MaestroLivio/lumeria" target="_blank" rel="noopener" aria-label="GitHub repository of Lumeria (new tab)">
-              GitHub
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
+            <a class="link-quiet" href="https://github.com/MaestroLivio/lumeria" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </li>
           <li class="reveal">
             <div class="project-main">
               <h3>ElephantCoding</h3>
-              <p>'Nilo the elephant who programs': an educational 3D game for computational thinking, logic and mathematics, with 90 missions in 9 worlds from kindergarten to lower secondary school.</p>
+              <p>«Nilo l'elefante che programma»: gioco educativo 3D per il pensiero computazionale, la logica e la matematica, con 90 missioni in 9 mondi dall'infanzia alla secondaria di primo grado.</p>
             </div>
             <span class="project-tag">Desktop · Godot</span>
-            <a class="link-quiet" href="https://github.com/MaestroLivio/ElephantCoding" target="_blank" rel="noopener" aria-label="GitHub repository of ElephantCoding (new tab)">
-              GitHub
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
+            <a class="link-quiet" href="https://github.com/MaestroLivio/ElephantCoding" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Pronto a portare un laboratorio in classe?</h2>
+            <p>Scegli un'app, installala e inizia. Non servono account, non serve la connessione.</p>
+          </div>
+          <a class="btn btn-ghost" href="#app" data-confetti>Torna alle app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <p class="footer-title">Maestro Livio</p>
-        <p>Italian didactic apps, offline and accessible. Independent projects of Livio Luppino for school, studio and family.</p>
-      </div>
-
-      <nav aria-label="Links to apps">
-        <h2>Apps</h2>
-        <a href="https://maestrolivio.github.io/SillabeInGioco/" target="_blank" rel="noopener">Sillabe in Gioco<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://maestrolivio.github.io/SemanticaInGioco/" target="_blank" rel="noopener">Semantica in Gioco<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://maestrolivio.github.io/RitmoLab/" target="_blank" rel="noopener">RitmoLab<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener">The quick glance — Subitizing<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://maestrolivio.github.io/CubiLab/" target="_blank" rel="noopener">CubiLab 3D<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">CAA Writer<span class="sr-only"> (opens in new tab)</span></a>
-      </nav>
-
-      <div class="footer-col">
-        <h2>Project</h2>
-        <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="#principles">Principles</a>
-        <a href="#install">Install</a>
-        <a href="#projects">Other projects</a>
-      </div>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">Maestro Livio</p>
+      <p>App didattiche italiane, offline e accessibili. Progetti indipendenti di Livio Luppino per la scuola, lo studio e la famiglia.</p>
     </div>
 
-    <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> Livio Luppino. Names, contents and licenses belong to the respective projects.</p>
-      <p>No cookies, no analytics, no external service requests.</p>
+    <nav aria-label="Collegamenti alle app">
+      <h2>App</h2>
+      <a href="app/sillabe.html">Sillabe in Gioco</a>
+      <a href="app/semantica.html">Semantica in Gioco</a>
+      <a href="app/ritmolab.html">RitmoLab</a>
+      <a href="app/subitizing.html">Il colpo d'occhio</a>
+      <a href="app/cubilab.html">CubiLab 3D</a>
+      <a href="app/caawriter.html">CAA Writer</a>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Progetto</h2>
+      <a href="#principles">Principi</a>
+      <a href="#install">Installazione</a>
+      <a href="#projects">Altri progetti</a>
+      <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (si apre in una nuova scheda)</span></a>
     </div>
-  </footer>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Livio Luppino. Nomi, contenuti e licenze appartengono ai rispettivi progetti.</p>
+    <p>Nessun cookie, nessuna analitica, nessuna richiesta a servizi esterni.</p>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-label-pause="Pausa animazioni" data-label-play="Riprendi animazioni">Pausa animazioni</button>
+  </div>
+</footer>
 
   <script src="assets/app.js" defer></script>
-  <script>
-    // Language switch
-    (function() {
-      const params = new URLSearchParams(window.location.search);
-      const lang = params.get('it');
-      const htmlLang = document.documentElement.lang;
-      const langSwitch = document.querySelector('.lang-switch');
-      const isInitialLoad = !langSwitch.dataset.initialized;
-
-      function switchLanguage(lang) {
-        document.documentElement.lang = lang;
-        document.documentElement.dataset.lang = lang;
-        
-        if (lang === 'it') {
-          document.querySelector('meta[property="og:locale"]').content = 'it_IT';
-          document.querySelector('meta[name="twitter:locale"]').content = 'it';
-          document.querySelector('meta[property="og:title"]').content = 'Maestro Livio — App didattiche italiane, offline e accessibili';
-          document.querySelector('meta[property="og:description"]').content = 'Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D e CAA Writer: sei laboratori didattici da installare dal browser e usare anche senza connessione.';
-          document.querySelector('meta[property="og:locale"]').content = 'it_IT';
-          document.querySelector('link[rel="canonical"]').href = 'https://maestrolivio.github.io/';
-          if (langSwitch) {
-            langSwitch.textContent = 'EN';
-            langSwitch.dataset.direction = 'to-en';
-            langSwitch.title = 'English version';
-          }
-        } else {
-          document.querySelector('meta[property="og:locale"]').content = 'en_US';
-          document.querySelector('meta[name="twitter:locale"]').content = 'en';
-          document.querySelector('meta[property="og:title"]').content = 'Maestro Livio — Italian didactic apps, offline and accessible';
-          document.querySelector('meta[property="og:description"]').content = 'Sillabe in Gioco, Semantica in Gioco, RitmoLab, Subitizing, CubiLab 3D and CAA Writer: six didactic laboratories to install from the browser and use even without connection.';
-          document.querySelector('meta[property="og:locale"]').content = 'en_US';
-          document.querySelector('link[rel="canonical"]').href = 'https://maestrolivio.github.io/?it';
-          if (langSwitch) {
-            langSwitch.textContent = 'IT';
-            langSwitch.dataset.direction = 'to-it';
-            langSwitch.title = 'Versione italiana';
-          }
-        }
-      }
-
-      if (langSwitch) {
-        langSwitch.dataset.initialized = 'true';
-        langSwitch.title = lang === 'it' ? 'English version' : 'Versione italiana';
-        
-        langSwitch.addEventListener('click', (e) => {
-          e.preventDefault();
-          const currentLang = document.documentElement.lang;
-          const newLang = currentLang === 'it' ? 'en' : 'it';
-          switchLanguage(newLang);
-          window.location.search = newLang === 'it' ? '?it' : '?en';
-        });
-      }
-
-      // Initial switch
-      if (lang) {
-        switchLanguage(lang);
-      }
-      
-      // Add aria-label based on current language
-      if (langSwitch) {
-        langSwitch.setAttribute('aria-label', lang === 'it' ? 'English version' : 'Versione italiana');
-      }
-    })();
-
-    // OS detection and download links
-    (function() {
-      // Detect OS
-      function detectOS() {
-        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-
-        // Windows
-        if (/windows/i.test(userAgent)) {
-          return 'windows';
-        }
-        // macOS
-        if (/mac/i.test(userAgent) && !/windows/i.test(userAgent)) {
-          return 'macos';
-        }
-        // Linux
-        if (/linux/i.test(userAgent)) {
-          return 'linux';
-        }
-        // iOS
-        if (/iPad|iPhone|iPod/.test(userAgent) && !/Windows/.test(userAgent)) {
-          return 'ios';
-        }
-        // Android
-        if (/android/i.test(userAgent)) {
-          return 'android';
-        }
-        // Default
-        return 'web';
-      }
-
-      const os = detectOS();
-
-      // Show OS detection banner
-      const banner = document.createElement('div');
-      banner.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        background: var(--green);
-        color: #fbf8f2;
-        padding: 0.75rem 1rem;
-        font-size: 0.88rem;
-        z-index: 1000;
-        box-shadow: 0 2px 8px rgba(31, 92, 74, 0.15);
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      };
-      banner.innerHTML = \`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg> Rilevato sistema operativo: <strong>${os === 'windows' ? 'Windows' : os === 'macos' ? 'macOS' : os === 'linux' ? 'Linux' : os === 'ios' ? 'iOS' : os === 'android' ? 'Android' : 'Web'}</strong>. Mostra la versione corretta qui sotto.`;
-      document.body.insertBefore(banner, document.body.firstChild);
-
-      // Update download card links based on OS
-      const downloadCards = document.querySelectorAll('.download-card');
-      const winCard = document.getElementById('win-card');
-      const macCard = document.getElementById('mac-card');
-      const linuxCard = document.getElementById('linux-card');
-      const caaCard = document.getElementById('caa-card');
-      const iosCard = document.getElementById('ios-card');
-      const androidCard = document.getElementById('android-card');
-
-      // Remove the banner after 5 seconds
-      setTimeout(() => {
-        if (banner && banner.parentNode) {
-          banner.parentNode.removeChild(banner);
-        }
-      }, 5000);
-
-      // PWA install links per app
-      const pwaLinks = {
-        sillabe: 'https://maestrolivio.github.io/SillabeInGioco/',
-        semantica: 'https://maestrolivio.github.io/SemanticaInGioco/',
-        ritmolab: 'https://maestrolivio.github.io/RitmoLab/',
-        subitizing: 'https://maestrolivio.github.io/subitizing/',
-        cubilab: 'https://maestrolivio.github.io/CubiLab/',
-        caawriter: 'https://maestrolivio.github.io/CAAWriter/'
-      };
-
-      // Map OS to card IDs
-      const osToCard = {
-        windows: 'win-card',
-        macos: 'mac-card',
-        linux: 'linux-card',
-        ios: 'ios-card', // iOS gets iOS-specific card
-        android: 'android-card', // Android gets Android-specific card
-        web: 'mac-card' // default to macOS card
-      };
-
-      const activeCardId = osToCard[os] || 'mac-card';
-      const activeCard = document.getElementById(osToCard[os] || 'mac-card');
-
-      // Hide all cards except the active one
-      downloadCards.forEach(card => {
-        if (card.id !== activeCardId && card.id !== 'caa-card') {
-          card.style.display = 'none';
-        }
-      });
-
-      // Show the active card
-      if (activeCard) {
-        activeCard.style.display = 'block';
-      }
-
-      // Update the PWA install links in the active card
-      const pwaLinksInCard = activeCard.querySelectorAll('.btn-primary.btn-sm');
-      const appNames = ['Sillabe in Gioco', 'Semantica in Gioco', 'RitmoLab', 'Subitizing', 'CubiLab 3D', 'CAA Writer'];
-      pwaLinksInCard.forEach((link, index) => {
-        const appName = appNames[index];
-        const pwaUrl = pwaLinks[appNames[index].toLowerCase().replace(/\s+/g, '')];
-        if (link && pwaUrl) {
-          link.href = pwaUrl;
-          link.textContent = `Install ${appName} PWA`;
-          link.setAttribute('aria-label', `Install ${appName} PWA on ${os}`);
-        }
-      });
-
-      // CAA Writer desktop link always visible
-      if (caaCard) {
-        caaCard.style.display = 'block';
-      }
-
-      console.log('OS detected:', os);
-    })();
-  </script>
 </body>
 </html>

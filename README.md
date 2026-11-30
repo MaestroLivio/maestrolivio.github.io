@@ -26,30 +26,66 @@ offline ed esportazioni.
 
 ```text
 .
-├── index.html                  # pagina unica
+├── index.html                  # home in italiano (lingua predefinita)
+├── en/
+│   └── index.html              # home in inglese
+├── app/                        # schede delle app in italiano
+│   ├── sillabe.html
+│   ├── semantica.html
+│   ├── ritmolab.html
+│   ├── subitizing.html
+│   ├── cubilab.html
+│   └── caawriter.html
+├── en/app/                     # schede delle app in inglese
 ├── 404.html                    # pagina di errore di GitHub Pages
 ├── manifest.webmanifest        # manifest del sito hub
 ├── sw.js                       # service worker del sito hub
 ├── robots.txt
 ├── sitemap.xml
 ├── assets/
-│   ├── styles.css
-│   ├── app.js
+│   ├── styles.css              # stile di base
+│   ├── motion.css              # animazioni e dettagli giocosi
+│   ├── app.js                  # reveal, OS detection, lingua, coriandoli
 │   ├── favicon.svg
 │   ├── icons/                  # icone del sito hub
-│   └── apps/
-│       ├── sillabe/            # icona + anteprima
-│       ├── semantica/          # icona + anteprima
-│       ├── ritmolab/           # icona + anteprima
-│       ├── subitizing/         # icona + anteprima
-│       ├── cubilab/            # icona + anteprima
-│       └── caawriter/          # icona + anteprima
+│   └── apps/                   # icone e anteprime delle sei app
+├── tools/                      # generatore dei file HTML (non pubblicato)
+│   ├── content_apps.py
+│   ├── content_ui.py
+│   ├── templates.py
+│   └── build_site.py
 └── .github/workflows/pages.yml # pubblicazione su GitHub Pages
 ```
 
-Non ci sono build, framework o dipendenze: il sito è HTML, CSS e JavaScript
-statici. Non usa font esterni, cookie, analytics o richieste a servizi di terze
-parti.
+Non ci sono build, framework o dipendenze a runtime: il sito pubblicato è HTML,
+CSS e JavaScript statici. Non usa font esterni, cookie, analytics o richieste a
+servizi di terze parti.
+
+## Lingua
+
+La home italiana è la pagina predefinita. Uno script nell'`<head>` sceglie la
+lingua in questo ordine:
+
+1. `?lang=it` o `?lang=en` nell'indirizzo (viene memorizzato);
+2. la scelta fatta con il pulsante IT/EN (salvata in `localStorage`);
+3. la prima lingua del sistema: se inizia con `it` si resta in italiano,
+   altrimenti si passa a `/en/`.
+
+I crawler non vengono reindirizzati. Le pagine hanno collegamenti
+`hreflang` e il `sitemap.xml` dichiara le alternative italiane e inglesi.
+
+## Generare le pagine
+
+Le pagine bilingui sono generate da un'unica sorgente Python, così i due
+linguaggi restano allineati. Dopo aver modificato i contenuti in `tools/`:
+
+```bash
+python3 tools/build_site.py
+```
+
+Lo script riscrive `index.html`, `en/index.html`, le dodici schede in `app/` e
+`en/app/`, `sitemap.xml` e `404.html`. I file generati vanno committati: il
+deploy non esegue Python.
 
 ## Anteprima locale
 

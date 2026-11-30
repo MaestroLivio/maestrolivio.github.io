@@ -1,13 +1,17 @@
-/* Service worker del sito hub: navigazioni sempre dalla rete,
+/* Service worker del sito hub: navigazioni dalla rete con fallback offline,
    risorse statiche dalla cache con aggiornamento in background. */
 
-const CACHE = "maestro-livio-hub-v8";
+const CACHE = "maestro-livio-hub-v9";
 
 const SHELL = [
   "./",
   "./index.html",
+  "./en/",
+  "./en/index.html",
+  "./404.html",
   "./manifest.webmanifest",
   "./assets/styles.css",
+  "./assets/motion.css",
   "./assets/app.js",
   "./assets/favicon.svg",
   "./assets/icons/icon-192.png",
@@ -24,7 +28,19 @@ const SHELL = [
   "./assets/apps/cubilab/icon.png",
   "./assets/apps/cubilab/preview.jpg",
   "./assets/apps/caawriter/icon.png",
-  "./assets/apps/caawriter/preview.jpg"
+  "./assets/apps/caawriter/preview.jpg",
+  "./app/sillabe.html",
+  "./app/semantica.html",
+  "./app/ritmolab.html",
+  "./app/subitizing.html",
+  "./app/cubilab.html",
+  "./app/caawriter.html",
+  "./en/app/sillabe.html",
+  "./en/app/semantica.html",
+  "./en/app/ritmolab.html",
+  "./en/app/subitizing.html",
+  "./en/app/cubilab.html",
+  "./en/app/caawriter.html"
 ];
 
 self.addEventListener("install", (event) => {
@@ -67,7 +83,13 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() =>
+          caches.match(request).then((hit) => {
+            if (hit) return hit;
+            const fallback = url.pathname.startsWith("/en/") ? "./en/index.html" : "./index.html";
+            return caches.match(fallback);
+          })
+        )
     );
     return;
   }
