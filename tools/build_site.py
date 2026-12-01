@@ -33,6 +33,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://maestrolivio.github.io"
 TODAY = "2026-12-01"
 
+# Cambia insieme a CACHE in sw.js quando cambiano CSS o JavaScript.
+ASSET_V = "10"
+
 RELEASES = {"it": build_releases("it"), "en": build_releases("en")}
 
 SHORT = {
@@ -428,6 +431,7 @@ def head_html(lang, title, desc, canonical, alt_it, alt_en, alt_default, base,
         ALT_EN=a(alt_en),
         ALT_DEFAULT=a(alt_default),
         BASE=base,
+        ASSET_V=ASSET_V,
         ALT_PATH=a(alt_path),
         OG_LOCALE="it_IT" if lang == "it" else "en_US",
         OG_ALT="en_US" if lang == "it" else "it_IT",
@@ -522,6 +526,7 @@ def hub_page(lang):
     body = render(
         HUB_BODY,
         BASE=base,
+        ASSET_V=ASSET_V,
         HEADER=header_html(lang, home, lang_href),
         HERO_EYEBROW=t(hub["hero_eyebrow"]),
         HERO_H1=hub["hero_h1"],
@@ -619,6 +624,7 @@ def app_page(lang, app):
 
     body = render(
         APP_BODY,
+        ASSET_V=ASSET_V,
         HEADER=header_html(lang, home, lang_href),
         TAGLINE=t(d["tagline"]),
         NAME=t(d["name"]),
@@ -726,8 +732,8 @@ NOT_FOUND = '''<!doctype html>
   <meta name="robots" content="noindex">
   <title>Pagina non trovata — Maestro Livio</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="stylesheet" href="/assets/motion.css">
+  <link rel="stylesheet" href="/assets/styles.css?v=10">
+  <link rel="stylesheet" href="/assets/motion.css?v=10">
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -743,7 +749,7 @@ NOT_FOUND = '''<!doctype html>
       <a class="btn btn-ghost" href="/en/" lang="en">English home</a>
     </div>
   </main>
-  <script src="/assets/app.js" defer></script>
+  <script src="/assets/app.js?v=10" defer></script>
 </body>
 </html>
 '''

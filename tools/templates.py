@@ -79,8 +79,8 @@ HEAD = '''<!doctype html>
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="{{BASE}}assets/styles.css">
-  <link rel="stylesheet" href="{{BASE}}assets/motion.css">
+  <link rel="stylesheet" href="{{BASE}}assets/styles.css?v={{ASSET_V}}">
+  <link rel="stylesheet" href="{{BASE}}assets/motion.css?v={{ASSET_V}}">
   {{JSONLD}}
 </head>'''
 
@@ -275,7 +275,7 @@ HUB_BODY = '''<body>
 
   {{FOOTER}}
 
-  <script src="{{BASE}}assets/app.js" defer></script>
+  <script src="{{BASE}}assets/app.js?v={{ASSET_V}}" defer></script>
 </body>
 </html>'''
 
@@ -384,6 +384,6 @@ APP_BODY = '''<body>
 
   {{FOOTER}}
 
-  <script src="{{BASE}}assets/app.js" defer></script>
+  <script src="{{BASE}}assets/app.js?v={{ASSET_V}}" defer></script>
 </body>
 </html>'''
