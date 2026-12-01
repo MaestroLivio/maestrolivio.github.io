@@ -66,6 +66,24 @@ jobs:
         with:
           path: _site
 
+      # L'API degli artefatti può impiegare qualche secondo a rendere visibile
+      # l'artefatto appena caricato; deploy-pages non riprova e fallirebbe con
+      # «Found 0 artifact(s)». Qui si attende che sia elencato.
+      - name: Attendi l'artefatto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 24); do
+            count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            echo "tentativo ${attempt}: artefatti github-pages = ${count}"
+            if [ "${count}" -ge 1 ]; then exit 0; fi
+            sleep 5
+          done
+          echo "Artefatto github-pages non visibile dopo due minuti." >&2
+          exit 1
+
       - name: Pubblica
         id: deployment
         uses: actions/deploy-pages@v4
