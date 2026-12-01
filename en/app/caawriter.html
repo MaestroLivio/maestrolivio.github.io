@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f6f1e7">
   <title>CAA Writer — Maestro Livio</title>
-  <meta name="description" content="Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.">
+  <meta name="description" content="Write and communicate with pictograms: the desktop app for Windows and macOS combines text, ARASAAC symbols, voice reading, a material library, offline search and PDF, DOCX and PPTX export. The web version and PWA are demos only: CAA Writer has to be installed to be used.">
   <link rel="canonical" href="https://maestrolivio.github.io/en/app/caawriter.html">
   <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/caawriter.html">
   <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/caawriter.html">
@@ -16,7 +16,7 @@
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:site_name" content="Maestro Livio">
   <meta property="og:title" content="CAA Writer — Maestro Livio">
-  <meta property="og:description" content="Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.">
+  <meta property="og:description" content="Write and communicate with pictograms: the desktop app for Windows and macOS combines text, ARASAAC symbols, voice reading, a material library, offline search and PDF, DOCX and PPTX export. The web version and PWA are demos only: CAA Writer has to be installed to be used.">
   <meta property="og:url" content="https://maestrolivio.github.io/en/app/caawriter.html">
   <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/caawriter/preview.jpg">
   <meta property="og:image:alt" content="The CAA Writer editor in the browser, with the toolbar, the writing sheet and the pictogram controls.">
@@ -52,9 +52,9 @@
   "name": "CAA Writer",
   "url": "https://maestrolivio.github.io/CAAWriter/",
   "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Web",
+  "operatingSystem": "Windows, macOS, Android, Web",
   "inLanguage": "it",
-  "description": "Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.",
+  "description": "Write and communicate with pictograms: the desktop app for Windows and macOS combines text, ARASAAC symbols, voice reading, a material library, offline search and PDF, DOCX and PPTX export. The web version and PWA are demos only: CAA Writer has to be installed to be used.",
   "isAccessibleForFree": true
 }
   </script>
@@ -80,8 +80,9 @@
 
     <nav class="site-nav" aria-label="Main navigation">
       <a href="../index.html#app">Apps</a>
+      <a href="../index.html#download">Download</a>
       <a href="../index.html#principles">Principles</a>
-      <a href="../index.html#install">Install</a>
+      <a href="../index.html#install">PWA install</a>
       <a href="../index.html#projects">Projects</a>
       <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
         GitHub
@@ -91,7 +92,7 @@
     </nav>
 
     <div class="header-tools">
-      <a class="lang-switch" href="../../app/caawriter.html" data-set-lang="it" hreflang="it" lang="it" aria-label="Switch to the Italian version">IT</a>
+      <a class="lang-switch" href="../../app/caawriter.html" data-set-lang="it" hreflang="it" lang="it" aria-label="Switch to the Italian version (IT)">IT</a>
     </div>
   </div>
 </header>
@@ -103,16 +104,16 @@
         <div class="hero-copy">
           <p class="eyebrow"><span aria-hidden="true"></span> AAC word processor in Italian</p>
           <h1>CAA Writer</h1>
-          <p class="lead">Write and communicate with pictograms: text and layout in the browser, ARASAAC symbols, voice reading and printing. The web version states what the browser cannot do; the Tauri desktop app adds a material library, offline search and PDF, DOCX and PPTX export, and is designed for computers with 4 GB of RAM too.</p>
+          <p class="lead">Write and communicate with pictograms: the desktop app for Windows and macOS combines text, ARASAAC symbols, voice reading, a material library, offline search and PDF, DOCX and PPTX export. The web version and PWA are demos only: CAA Writer has to be installed to be used.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="#download">
+              Download for your device <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">
               Open app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(opens in a new tab)</span>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/caa-writer" target="_blank" rel="noopener">
-              Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(opens in a new tab)</span>
-            </a>
           </div>
-          <ul class="hero-facts"><li>Installable PWA</li><li>Offline after the first visit</li><li>No tracking</li></ul>
+          <ul class="hero-facts"><li>Desktop app for Windows and macOS</li><li>Offline after the first visit</li><li>No tracking</li></ul>
         </div>
 
         <div class="hero-art">
@@ -133,6 +134,52 @@
       </div>
     </section>
 
+    <section class="section app-download" id="download" aria-labelledby="app-download-title">
+      <div class="wrap">
+        <div class="dl-panel reveal" style="--accent:#0f766e; --accent-soft:#e2f3f1">
+          <header class="section-head download-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> Download</p>
+            <h2 id="app-download-title">Download and install</h2>
+            <p class="section-lead">We detect your operating system and prepare the right button: one click downloads the latest release. Every app also lists the other versions, so you can choose a different one.</p>
+          </header>
+          <div class="os-picker">
+            <p class="os-picker__label" id="os-picker-label">Show downloads for</p>
+            <div class="os-picker__options" role="group" aria-labelledby="os-picker-label">
+              <button type="button" class="os-pick" data-os-pick="auto" aria-pressed="true">Detected automatically</button>
+              <button type="button" class="os-pick" data-os-pick="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="os-pick" data-os-pick="macos" aria-pressed="false">macOS</button>
+              <button type="button" class="os-pick" data-os-pick="android" aria-pressed="false">Android</button>
+              <button type="button" class="os-pick" data-os-pick="chromeos" aria-pressed="false">ChromeOS</button>
+              <button type="button" class="os-pick" data-os-pick="linux" aria-pressed="false">Linux</button>
+              <button type="button" class="os-pick" data-os-pick="ios" aria-pressed="false">iPhone and iPad</button>
+            </div>
+            <p class="os-status" data-os-status aria-live="polite"></p>
+          </div>
+          <div class="dl-card dl-card--flat" id="dl-caawriter" data-dl-card data-dl-page="https://github.com/MaestroLivio/caa-writer/releases/tag/v0.16.6" data-dl-href-windows="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_windows-x64-setup.exe" data-dl-btn-windows="Download for Windows" data-dl-hint-windows="Windows 10/11 — Installer (64-bit) · 152 MB" data-dl-href-macos="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_macos-arm64.dmg" data-dl-btn-macos="Download for macOS" data-dl-hint-macos="macOS — DMG (Apple Silicon) · 201 MB" data-dl-href-android="https://maestrolivio.github.io/CAAWriter/" data-dl-btn-android="Open the online demo" data-dl-hint-android="On Android there is only an unsigned test APK: for real use choose Windows or macOS." data-dl-href-chromeos="https://maestrolivio.github.io/CAAWriter/" data-dl-btn-chromeos="Open the online demo" data-dl-hint-chromeos="CAA Writer has no installer for this system: the browser demo only shows the interface. To use it you need Windows or macOS." data-dl-href-linux="https://maestrolivio.github.io/CAAWriter/" data-dl-btn-linux="Open the online demo" data-dl-hint-linux="CAA Writer has no installer for this system: the browser demo only shows the interface. To use it you need Windows or macOS." data-dl-href-ios="https://maestrolivio.github.io/CAAWriter/" data-dl-btn-ios="Open the online demo" data-dl-hint-ios="CAA Writer has no installer for this system: the browser demo only shows the interface. To use it you need Windows or macOS." style="--accent:#0f766e; --accent-soft:#e2f3f1">
+                            <a class="btn btn-primary dl-btn" href="https://github.com/MaestroLivio/caa-writer/releases/tag/v0.16.6" data-dl-primary >
+                <span class="btn-label">Download the latest version</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+              </a>
+              <p class="dl-hint" data-dl-hint></p>
+              <details class="dl-alt">
+                <summary>Other versions and formats</summary>
+                <ul class="dl-alt-list">
+                  <li><a href="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA.Writer_0.16.6_x64_en-US.msi">Windows 10/11 — MSI (64-bit, English) · 199 MB</a></li>
+                  <li><a href="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA.Writer_0.16.6_x64_it-IT.msi">Windows 10/11 — MSI (64-bit, Italian) · 199 MB</a></li>
+                  <li><a href="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_macos-arm64.app.zip">macOS — ZIP (Apple Silicon) · 195 MB</a></li>
+                  <li><a href="https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_android-universal-unsigned.apk">Android — APK (unsigned, testing only) · 58.4 MB</a></li>
+                </ul>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/caa-writer/releases/tag/v0.16.6">All versions on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </details>
+              <p class="dl-warn">The CAA Writer web version and PWA are demos only. To write, print and export you need the desktop app for Windows or macOS.</p>
+              <p class="dl-caveat">On Intel Macs the desktop app is not available: the online demo does not replace the installed app.</p>
+              <p class="dl-online"><a class="link-quiet" href="https://maestrolivio.github.io/CAAWriter/" target="_blank" rel="noopener">Open the online demo <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+            </div>
+          <p class="download-note">Installers are the recommended choice. If you prefer not to install, every app also runs online as a PWA; CAA Writer is the exception: online it is only a demo. <a class="link-quiet" href="../index.html#install">How to install the PWA</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section app-detail" id="learn">
       <div class="wrap">
         <header class="section-head">
@@ -140,18 +187,18 @@
           <h2>Skills and activities</h2>
         </header>
 
-        <ul class="chips app-chips" style="--accent:#0f766e; --accent-soft:#e2f3f1" aria-label="CAA Writer — at a glance"><li>AAC</li><li>ARASAAC</li><li>Voice reading</li><li>Desktop app</li></ul>
+        <ul class="chips app-chips" style="--accent:#0f766e; --accent-soft:#e2f3f1" aria-label="CAA Writer — at a glance"><li>Desktop</li><li>ARASAAC</li><li>Voice reading</li><li>Exports</li></ul>
 
         <ul class="feature-grid">
           <li class="feature-card reveal">
             <span class="feature-dot" aria-hidden="true"></span>
-            <h3>Write with pictograms</h3>
-            <p>Build sentences with text and images, with the AAC bar always within reach.</p>
+            <h3>Full desktop app</h3>
+            <p>The installed app for Windows and macOS is the working version: the web app and PWA only show the interface.</p>
           </li>
           <li class="feature-card reveal">
             <span class="feature-dot" aria-hidden="true"></span>
             <h3>ARASAAC pictograms</h3>
-            <p>Search and insert symbols from the ARASAAC library.</p>
+            <p>Search and insert symbols from the ARASAAC library, with an offline repertoire included.</p>
           </li>
           <li class="feature-card reveal">
             <span class="feature-dot" aria-hidden="true"></span>
@@ -160,13 +207,13 @@
           </li>
           <li class="feature-card reveal">
             <span class="feature-dot" aria-hidden="true"></span>
-            <h3>Printing and layout</h3>
-            <p>Prepare tidy materials to print or project.</p>
+            <h3>Library and offline search</h3>
+            <p>Materials, templates and symbols on the device, without a connection.</p>
           </li>
           <li class="feature-card reveal">
             <span class="feature-dot" aria-hidden="true"></span>
-            <h3>Desktop app</h3>
-            <p>Material library, offline search and PDF, DOCX and PPTX export.</p>
+            <h3>PDF, DOCX and PPTX export</h3>
+            <p>Prepare materials ready to print, edit or project.</p>
           </li>
         </ul>
       </div>
@@ -180,13 +227,13 @@
         </header>
         <ol class="steps-custom"><li>
               <span class="step-nr" aria-hidden="true">1</span>
-              <h3>Write or choose pictograms</h3>
-              <p>Type the text or search for ARASAAC symbols.</p>
+              <h3>Download and install</h3>
+              <p>Choose Windows or macOS and install the desktop app.</p>
             </li>
             <li>
               <span class="step-nr" aria-hidden="true">2</span>
-              <h3>Lay it out</h3>
-              <p>Arrange text and images on the page.</p>
+              <h3>Write or choose pictograms</h3>
+              <p>Type the text or search for ARASAAC symbols.</p>
             </li>
             <li>
               <span class="step-nr" aria-hidden="true">3</span>
@@ -208,24 +255,24 @@
           <h2>App details</h2>
         </header>
         <dl class="app-specs"><dt>Publication</dt>
-          <dd>PWA on GitHub Pages and Tauri desktop app</dd>
+          <dd>Tauri desktop app and demo PWA on GitHub Pages</dd>
           <dt>License</dt>
           <dd>Open content, code on GitHub</dd>
           <dt>Audience</dt>
           <dd>Kindergarten and primary school, families and professionals</dd>
           <dt>Skills</dt>
           <dd>AAC writing, ARASAAC pictograms, layout, export</dd>
-          <dt>Technology</dt>
-          <dd>Web app and Tauri desktop app</dd>
+          <dt>Web version</dt>
+          <dd>Demo only: it does not replace the installed app</dd>
           <dt>Desktop requirements</dt>
-          <dd>At least 4 GB of RAM</dd>
+          <dd>Windows 10/11 or macOS, at least 4 GB of RAM</dd>
           <dt>Exports</dt>
           <dd>PDF, DOCX and PPTX in the desktop version</dd>
           <dt>Accessibility</dt>
           <dd>AAC bar, voice reading, keyboard and screen reader</dd>
           <dt>Language</dt>
           <dd>Italian interface with voice</dd></dl>
-        <p class="source-note">Data and features are adapted from the original GitHub repository and refer to the version published in November 2026.</p>
+        <p class="source-note">Data and features are adapted from the original GitHub repository and refer to the latest published release.</p>
       </div>
     </section>
 

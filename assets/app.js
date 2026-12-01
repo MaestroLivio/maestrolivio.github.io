@@ -62,49 +62,111 @@
 
   /* ------------------------------------------------------- sistema operativo */
 
+  var OS_KEY = "ml-os";
+  var OS_LIST = ["windows", "macos", "android", "chromeos", "linux", "ios"];
+
   function detectOS() {
     var ua = navigator.userAgent || "";
+    var platform = navigator.platform || "";
+    if (/CrOS/.test(ua)) return "chromeos";
     if (/android/i.test(ua)) return "android";
-    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    if (
+      /iPad|iPhone|iPod/.test(ua) ||
+      (platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    ) {
       return "ios";
     }
     if (/windows/i.test(ua)) return "windows";
     if (/mac/i.test(ua)) return "macos";
-    if (/linux/i.test(ua)) return "linux";
+    if (/linux|x11/i.test(ua)) return "linux";
     return "web";
   }
 
-  function recommendOS() {
-    var os = detectOS();
-    var map = {
-      windows: "win-card",
-      macos: "mac-card",
-      linux: "linux-card",
-      ios: "ios-card",
-      android: "android-card"
-    };
-    var card = document.getElementById(map[os]);
-    var grid = document.querySelector(".download-grid");
-
-    if (card) {
-      card.classList.add("recommended");
-      if (!card.querySelector(".rec-badge")) {
-        var badge = document.createElement("span");
-        badge.className = "rec-badge";
-        badge.textContent = (grid && grid.getAttribute("data-reco-label")) || "Consigliato per te";
-        card.appendChild(badge);
-      }
-    }
-
-    var reco = document.querySelector("[data-os-reco]");
-    if (reco) {
-      var textEl = reco.querySelector("[data-os-reco-text]") || reco;
-      var message = reco.getAttribute("data-os-" + os) || reco.getAttribute("data-os-web");
-      if (message) textEl.textContent = message;
+  function storedOS() {
+    try {
+      var value = localStorage.getItem(OS_KEY);
+      return OS_LIST.indexOf(value) >= 0 ? value : null;
+    } catch (error) {
+      return null;
     }
   }
 
-  recommendOS();
+  function rememberOS(value) {
+    try {
+      if (value) localStorage.setItem(OS_KEY, value);
+      else localStorage.removeItem(OS_KEY);
+    } catch (error) {
+      /* La scelta vale comunque per questa visita. */
+    }
+  }
+
+  /* Aggiorna i pulsanti di download per il sistema scelto (null = rilevato). */
+  function paintDownloads(chosen, announce) {
+    var os = chosen || detectOS();
+    var firstLabel = "";
+    var cards = document.querySelectorAll("[data-dl-card]");
+
+    Array.prototype.forEach.call(cards, function (card) {
+      var button = card.querySelector("[data-dl-primary]");
+      if (!button) return;
+
+      var label = button.querySelector(".btn-label");
+      if (label && !card.getAttribute("data-dl-default")) {
+        card.setAttribute("data-dl-default", label.textContent);
+      }
+
+      var href = card.getAttribute("data-dl-href-" + os);
+      var buttonText = card.getAttribute("data-dl-btn-" + os);
+      var hintText = card.getAttribute("data-dl-hint-" + os);
+      var hint = card.querySelector("[data-dl-hint]");
+
+      if (href) button.href = href;
+      else if (card.getAttribute("data-dl-page")) {
+        button.href = card.getAttribute("data-dl-page");
+      }
+
+      if (label) {
+        label.textContent =
+          buttonText || card.getAttribute("data-dl-default") || label.textContent;
+      }
+      if (hint) hint.textContent = hintText || "";
+      if (!firstLabel) firstLabel = buttonText || "";
+    });
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-os-pick]"),
+      function (button) {
+        var value = button.getAttribute("data-os-pick");
+        var pressed = chosen ? value === chosen : value === "auto";
+        button.setAttribute("aria-pressed", pressed ? "true" : "false");
+        button.classList.toggle("is-active", pressed);
+      }
+    );
+
+    var status = document.querySelector("[data-os-status]");
+    if (status) {
+      if (announce && firstLabel) status.textContent = firstLabel;
+    }
+  }
+
+  var currentOS = storedOS();
+
+  if (document.querySelector("[data-dl-card]")) {
+    paintDownloads(currentOS, false);
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-os-pick]"),
+      function (button) {
+        button.addEventListener("click", function () {
+          var value = button.getAttribute("data-os-pick");
+          var os = value === "auto" ? null : value;
+          currentOS = os;
+          rememberOS(os);
+          paintDownloads(os, true);
+        });
+      }
+    );
+  }
 
   /* -------------------------------------------------------- pausa animazioni */
 

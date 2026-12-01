@@ -13,7 +13,9 @@ import json
 from pathlib import Path
 
 from content_apps import APPS
-from content_ui import DOWNLOAD, HUB, UI
+from content_releases import SHORT as OS_SHORT
+from content_releases import asset_label, build as build_releases
+from content_ui import HUB, UI
 from templates import (
     APP_BODY,
     ARROW_DOWN,
@@ -24,13 +26,14 @@ from templates import (
     HEAD,
     HEADER,
     HUB_BODY,
-    OS_ICONS,
     PRINCIPLE_ICONS,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://maestrolivio.github.io"
-TODAY = "2026-11-30"
+TODAY = "2026-12-01"
+
+RELEASES = {"it": build_releases("it"), "en": build_releases("en")}
 
 SHORT = {
     "it": ["Sillabe", "Semantica", "RitmoLab", "Subitizing", "CubiLab", "CAA Writer"],
@@ -53,9 +56,12 @@ def render(tpl, **kw):
     return out
 
 
-def facts_html(lang):
+def facts_html(lang, app=None):
     ui = UI[lang]
-    items = [ui["pwa_installable"], ui["offline_after"], ui["no_tracking"]]
+    if app and app.get("demo"):
+        items = [ui["caa_desktop"], ui["offline_after"], ui["no_tracking"]]
+    else:
+        items = [ui["pwa_installable"], ui["offline_after"], ui["no_tracking"]]
     return "".join("<li>%s</li>" % t(x) for x in items)
 
 
@@ -86,48 +92,156 @@ def marquee_html(lang):
     )
 
 
-def download_cards_html(lang):
+def os_picker_html(lang):
     ui = UI[lang]
-    out = []
-    for card in DOWNLOAD[lang]:
-        icon = OS_ICONS.get(card["os"], OS_ICONS["caa"])
-        steps = ""
-        if card.get("steps"):
-            lis = "".join("<li>%s</li>" % t(step) for step in card["steps"])
-            steps = (
-                '<details class="download-details"><summary>%s</summary><ol>%s</ol></details>'
-                % (t(ui["how_to"]), lis)
+    buttons = [
+        '<button type="button" class="os-pick" data-os-pick="auto" aria-pressed="true">%s</button>'
+        % t(ui["picker_auto"])
+    ]
+    for os_name in ("windows", "macos", "android", "chromeos", "linux", "ios"):
+        buttons.append(
+            '<button type="button" class="os-pick" data-os-pick="%s" aria-pressed="false">%s</button>'
+            % (a(os_name), t(OS_SHORT[lang][os_name]))
+        )
+    return (
+        '<div class="os-picker">\n'
+        '            <p class="os-picker__label" id="os-picker-label">%s</p>\n'
+        '            <div class="os-picker__options" role="group" aria-labelledby="os-picker-label">\n'
+        "              %s\n"
+        "            </div>\n"
+        '            <p class="os-status" data-os-status aria-live="polite"></p>\n'
+        "          </div>" % (t(ui["picker_label"]), "\n              ".join(buttons))
+    )
+
+
+def download_card_html(lang, app, base, app_dir, compact=False):
+    ui = UI[lang]
+    d = app[lang]
+    rel = RELEASES[lang].get(app["slug"])
+    if not rel:
+        return ""
+
+    version = rel.get("version") or ""
+    page = rel.get("page") or rel.get("latest") or app["repo"] + "/releases"
+    live = app["live"]
+    demo = bool(app.get("demo"))
+
+    attrs = ['data-dl-page="%s"' % a(page)]
+    for os_name in ("windows", "macos", "android", "chromeos", "linux", "ios"):
+        item = (rel.get("primary") or {}).get(os_name)
+        if item:
+            attrs.append('data-dl-href-%s="%s"' % (os_name, a(item["url"])))
+            attrs.append(
+                'data-dl-btn-%s="%s"'
+                % (os_name, a("%s %s" % (ui["download_for"], OS_SHORT[lang][os_name])))
             )
-        external = ' target="_blank" rel="noopener"' if card.get("external") else ""
-        repo = ""
-        if card.get("repo"):
-            repo = (
-                '<a class="link-quiet" href="%s" target="_blank" rel="noopener">%s %s</a>'
-                % (a(card["repo"]), t(ui["repository"]), ARROW_SVG)
+            attrs.append('data-dl-hint-%s="%s"' % (os_name, a(asset_label(item, lang))))
+        else:
+            attrs.append('data-dl-href-%s="%s"' % (os_name, a(live)))
+            attrs.append(
+                'data-dl-btn-%s="%s"'
+                % (os_name, a(ui["demo"] if demo else ui["online"]))
             )
-        out.append(
-            '<article class="download-card" id="%s" data-os="%s">\n'
-            '                <div class="download-icon">%s</div>\n'
-            "                <h3>%s</h3>\n"
-            "                <p>%s</p>\n"
-            "                %s\n"
-            '                <a class="btn btn-primary btn-sm" href="%s"%s>%s</a>\n'
-            "                %s\n"
-            "              </article>"
+            hint = ui["caa_android"] if (demo and os_name == "android") else (
+                ui["caa_no_native"] if demo else ui["no_native"]
+            )
+            attrs.append('data-dl-hint-%s="%s"' % (os_name, a(hint)))
+
+    alt_items = []
+    for item in rel.get("alt") or []:
+        alt_items.append(
+            '<li><a href="%s">%s</a></li>' % (a(item["url"]), t(item["label"]))
+        )
+    alt_html = ""
+    if alt_items:
+        alt_html = (
+            '<details class="dl-alt">\n'
+            "                <summary>%s</summary>\n"
+            '                <ul class="dl-alt-list">\n'
+            "                  %s\n"
+            "                </ul>\n"
+            '                <a class="link-quiet" href="%s">%s %s</a>\n'
+            "              </details>"
             % (
-                a(card["id"]),
-                a(card["os"]),
-                icon,
-                t(card["title"]),
-                t(card["desc"]),
-                steps,
-                a(card["href"]),
-                external,
-                t(card["cta"]),
-                repo,
+                t(ui["alt_versions"]),
+                "\n                  ".join(alt_items),
+                a(page),
+                t(ui["all_versions"]),
+                ARROW_SVG,
             )
         )
-    return "\n              ".join(out)
+
+    caveats = []
+    if demo:
+        caveats.append('<p class="dl-warn">%s</p>' % t(ui["caa_demo"]))
+    if rel.get("has", {}).get("macos") and not rel.get("mac_intel"):
+        caveat = ui["caa_mac_intel"] if demo else ui["mac_intel_missing"]
+        caveats.append('<p class="dl-caveat">%s</p>' % t(caveat))
+    caveat_html = "\n              ".join(caveats)
+
+    head_html = ""
+    if not compact:
+        head_html = (
+            '<div class="dl-head">\n'
+            '                <img class="dl-app-icon" src="%sassets/apps/%s/%s" alt="" width="48" height="48" loading="lazy">\n'
+            "                <div>\n"
+            '                  <h3><a href="%s%s.html">%s</a></h3>\n'
+            '                  <p class="dl-version">%s %s</p>\n'
+            "                </div>\n"
+            "              </div>\n"
+            "              "
+            % (
+                base,
+                app["slug"],
+                app["icon"],
+                app_dir,
+                app["slug"],
+                t(d["name"]),
+                t(ui["version"]),
+                t(version),
+            )
+        )
+
+    classes = "dl-card dl-card--flat" if compact else "dl-card"
+    tag = "div" if compact else "article"
+    return (
+        '<%s class="%s" id="dl-%s" data-dl-card %s style="--accent:%s; --accent-soft:%s">\n'
+        "              %s"
+        '              <a class="btn btn-primary dl-btn" href="%s" data-dl-primary %s>\n'
+        '                <span class="btn-label">%s</span>\n'
+        "                %s\n"
+        "              </a>\n"
+        '              <p class="dl-hint" data-dl-hint></p>\n'
+        "              %s\n"
+        "              %s\n"
+        '              <p class="dl-online"><a class="link-quiet" href="%s" target="_blank" rel="noopener">%s %s</a></p>\n'
+        "            </%s>"
+        % (
+            tag,
+            classes,
+            a(app["slug"]),
+            " ".join(attrs),
+            a(app["accent"]),
+            a(app["soft"]),
+            head_html,
+            a(page),
+            "",
+            t(ui["download_default"]),
+            ARROW_DOWN,
+            alt_html,
+            caveat_html,
+            a(live),
+            t(ui["demo"] if demo else ui["online"]),
+            ARROW_SVG,
+            tag,
+        )
+    )
+
+
+def download_cards_html(lang, base, app_dir):
+    return "\n              ".join(
+        download_card_html(lang, app, base, app_dir) for app in APPS
+    )
 
 
 def app_cards_html(lang, base, app_dir):
@@ -136,6 +250,10 @@ def app_cards_html(lang, base, app_dir):
     for app in APPS:
         d = app[lang]
         chips = "".join("<li>%s</li>" % t(c) for c in d["chips"])
+        primary_link = (
+            '<a class="btn btn-primary btn-sm" href="#dl-%s" aria-label="%s: %s">%s %s</a>'
+            % (app["slug"], t(ui["download_app"]), t(d["name"]), t(ui["download_app"]), ARROW_DOWN)
+        )
         out.append(
             '<article class="app-card reveal" style="--accent:%s; --accent-soft:%s">\n'
             '            <a class="shot" href="%s%s.html" aria-label="%s %s">\n'
@@ -158,7 +276,7 @@ def app_cards_html(lang, base, app_dir):
             '              <p class="card-desc">%s</p>\n'
             '              <ul class="chips" aria-label="%s — %s">%s</ul>\n'
             '              <div class="card-links">\n'
-            '                <a class="btn btn-primary btn-sm" href="%s" target="_blank" rel="noopener" aria-label="%s: %s %s">%s %s</a>\n'
+            '                %s\n'
             '                <a class="link-quiet" href="%s%s.html">%s</a>\n'
             '                <a class="link-quiet" href="%s" target="_blank" rel="noopener">%s %s</a>\n'
             "              </div>\n"
@@ -186,12 +304,7 @@ def app_cards_html(lang, base, app_dir):
                 t(d["name"]),
                 t(ui["summary"]),
                 chips,
-                app["live"],
-                t(ui["open_app"]),
-                t(d["name"]),
-                t(ui["opens_new"]),
-                t(ui["open_app"]),
-                ARROW_SVG,
+                primary_link,
                 app_dir,
                 app["slug"],
                 t(ui["discover"]),
@@ -269,6 +382,7 @@ def header_html(lang, home, lang_href):
         BRAND_SUB=t(ui["brand_sub"]),
         NAV_ARIA=a(ui["nav_aria"]),
         NAV_APPS=t(ui["nav_apps"]),
+        NAV_DOWNLOAD=t(ui["nav_download"]),
         NAV_PRINCIPLES=t(ui["nav_principles"]),
         NAV_INSTALL=t(ui["nav_install"]),
         NAV_PROJECTS=t(ui["nav_projects"]),
@@ -346,7 +460,7 @@ def hub_jsonld(lang):
                     "name": d["name"],
                     "url": app["live"],
                     "applicationCategory": "EducationalApplication",
-                    "operatingSystem": "Web",
+                    "operatingSystem": "Windows, macOS, Android, Web",
                     "inLanguage": "it",
                     "description": d["lead"],
                 },
@@ -382,7 +496,7 @@ def app_jsonld(lang, app):
         "name": d["name"],
         "url": app["live"],
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Windows, macOS, Android, Web",
         "inLanguage": "it",
         "description": d["lead"],
         "isAccessibleForFree": True,
@@ -405,7 +519,6 @@ def hub_page(lang):
         og_image = SITE + "/assets/apps/sillabe/preview.jpg"
         og_image_alt = "The opening screen of Sillabe in Gioco"
 
-    reco = hub["reco"]
     body = render(
         HUB_BODY,
         BASE=base,
@@ -418,7 +531,7 @@ def hub_page(lang):
         ARROW_DOWN=ARROW_DOWN,
         ARROW_SVG=ARROW_SVG,
         OPENS_NEW=t(UI[lang]["opens_new"]),
-        FACTS=facts_html(lang),
+        FACTS="".join("<li>%s</li>" % t(x) for x in hub["facts"]),
         DOODLES=DOODLES,
         BADGE_OFFLINE=t(hub["badge_offline"]),
         BADGE_ACCESSIBLE=t(hub["badge_accessible"]),
@@ -430,16 +543,10 @@ def hub_page(lang):
         DOWNLOAD_EYEBROW=t(hub["download_eyebrow"]),
         DOWNLOAD_H2=t(hub["download_h2"]),
         DOWNLOAD_LEAD=t(hub["download_lead"]),
-        RECO_DEFAULT=t(hub["reco_default"]),
-        RECO_WINDOWS=a(reco["windows"]),
-        RECO_MACOS=a(reco["macos"]),
-        RECO_LINUX=a(reco["linux"]),
-        RECO_IOS=a(reco["ios"]),
-        RECO_ANDROID=a(reco["android"]),
-        RECO_WEB=a(reco["web"]),
-        RECO_BADGE=a(hub["reco_badge"]),
-        DOWNLOAD_CARDS=download_cards_html(lang),
+        OS_PICKER=os_picker_html(lang),
+        DOWNLOAD_CARDS=download_cards_html(lang, base, app_dir),
         DOWNLOAD_NOTE=t(hub["download_note"]),
+        PWA_LINK=t(hub["pwa_link"]),
         APP_CARDS=app_cards_html(lang, base, app_dir),
         SOURCE_NOTE=t(hub["source_note"]),
         PRINCIPLES_EYEBROW=t(hub["principles_eyebrow"]),
@@ -519,10 +626,19 @@ def app_page(lang, app):
         LIVE=a(app["live"]),
         REPO=a(app["repo"]),
         OPEN_APP=t(ui["open_app"]),
-        CODE_GITHUB=t(ui["code_github"]),
+        HERO_DOWNLOAD=t(ui["hero_download"]),
+        ARROW_DOWN=ARROW_DOWN,
+        DOWNLOAD_EYEBROW=t(HUB[lang]["download_eyebrow"]),
+        DOWNLOAD_H2=t(ui["download_h2_app"]),
+        DOWNLOAD_LEAD=t(HUB[lang]["download_lead"]),
+        OS_PICKER=os_picker_html(lang),
+        DOWNLOAD_CARD=download_card_html(lang, app, base, app_dir, compact=True),
+        DOWNLOAD_NOTE=t(HUB[lang]["download_note"]),
+        PWA_LINK=t(HUB[lang]["pwa_link"]),
+        PWA_HREF=a(home + "#install"),
         ARROW_SVG=ARROW_SVG,
         OPENS_NEW=t(ui["opens_new"]),
-        FACTS=facts_html(lang),
+        FACTS=facts_html(lang, app),
         DOODLES=DOODLES,
         BASE=base,
         SLUG=slug,

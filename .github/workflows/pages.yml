@@ -54,9 +54,12 @@ jobs:
           mkdir -p _site
           cp -R index.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml .nojekyll assets app en CAAWriter .well-known _site/
           find _site -name '._*' -delete
-          for f in index.html en/index.html app/sillabe.html en/app/sillabe.html assets/motion.css; do
+          for f in index.html en/index.html app/sillabe.html en/app/sillabe.html app/caawriter.html assets/motion.css sw.js; do
             test -f "_site/$f" || { echo "File mancante: $f"; exit 1; }
           done
+          if grep -r --include='*.html' '{{' _site; then
+            echo "Segnaposto non risolti nelle pagine: rigenera con tools/build_site.py."; exit 1
+          fi
 
       - name: Carica gli artefatti
         uses: actions/upload-pages-artifact@v3

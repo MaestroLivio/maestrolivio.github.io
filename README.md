@@ -18,9 +18,9 @@ Sito statico che presenta le app didattiche pubblicate su
 Le descrizioni, i numeri e le funzionalità pubblicati nel sito sono adattati
 dalle repository e dai contenuti dei sei progetti. La sezione «Altri progetti»
 presenta invece Lumeria ed ElephantCoding, che non sono pubblicati come PWA ma
-come applicazioni desktop o progetti in sviluppo. Di CAA Writer il sito presenta
-la versione web: l'app desktop Tauri aggiunge libreria dei materiali, ricerca
-offline ed esportazioni.
+come applicazioni desktop o progetti in sviluppo. Di CAA Writer il sito propone
+l'app desktop per Windows e macOS: la versione web e la PWA sono solo
+dimostrative e non sostituiscono l'app installata.
 
 ## Struttura
 
@@ -45,13 +45,16 @@ offline ed esportazioni.
 ├── assets/
 │   ├── styles.css              # stile di base
 │   ├── motion.css              # animazioni e dettagli giocosi
-│   ├── app.js                  # reveal, OS detection, lingua, coriandoli
+│   ├── app.js                  # reveal, download per sistema, lingua, coriandoli
 │   ├── favicon.svg
 │   ├── icons/                  # icone del sito hub
 │   └── apps/                   # icone e anteprime delle sei app
 ├── tools/                      # generatore dei file HTML (non pubblicato)
 │   ├── content_apps.py
 │   ├── content_ui.py
+│   ├── content_releases.py     # sceglie i pacchetti da releases.json
+│   ├── releases.json           # ultime release, generato e committato
+│   ├── sync_releases.py        # aggiorna releases.json dalla API GitHub
 │   ├── templates.py
 │   └── build_site.py
 └── .github/workflows/pages.yml # pubblicazione su GitHub Pages
@@ -86,6 +89,41 @@ python3 tools/build_site.py
 Lo script riscrive `index.html`, `en/index.html`, le dodici schede in `app/` e
 `en/app/`, `sitemap.xml` e `404.html`. I file generati vanno committati: il
 deploy non esegue Python.
+
+## Download e release
+
+Ogni scheda del sito propone un solo pulsante: lo script in `assets/app.js`
+riconosce il sistema operativo del visitatore e punta il pulsante al pacchetto
+giusto dell'ultima release. Un selettore («Mostra i download per») permette di
+cambiare sistema a mano; la scelta resta in `localStorage` con la chiave
+`ml-os`. Senza JavaScript il pulsante porta alla pagina della release, da cui si
+scarica qualsiasi file.
+
+I dati delle release stanno in `tools/releases.json`, committato: il sito
+pubblicato non chiama la API GitHub e non fa richieste a servizi esterni. Per
+aggiornarli dopo una nuova release:
+
+```bash
+python3 tools/sync_releases.py   # riscarica le ultime release nel JSON
+python3 tools/build_site.py      # rigenera le pagine con i nuovi link
+```
+
+`sync_releases.py` legge `releases/latest` dei sei repository, sceglie i file
+utili (installer, DMG, APK, ZIP ChromeOS, pacchetti Linux) e scarta checksum e
+metadati. `content_releases.py` decide poi il pacchetto principale per sistema:
+installer per Windows, DMG per macOS (Apple Silicon quando disponibile), APK
+firmato per Android.
+
+Casi particolari gestiti dal sito:
+
+- Linux e iPhone/iPad non hanno build native: il pulsante apre la versione nel
+  browser.
+- Su Mac Intel l'app è disponibile solo se la release include un pacchetto
+  `x64` (per ora Semantica in Gioco); altrimenti il sito lo dichiara.
+- L'APK Android di CAA Writer non è firmato: resta elencato come test, ma il
+  pulsante principale riporta alla demo.
+- La versione web e la PWA di CAA Writer sono dimostrative: per usare l'app
+  serve l'installazione desktop.
 
 ## Anteprima locale
 

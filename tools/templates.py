@@ -98,6 +98,7 @@ HEADER = '''<a class="skip" href="#main">{{SKIP}}</a>
 
     <nav class="site-nav" aria-label="{{NAV_ARIA}}">
       <a href="{{HOME}}#app">{{NAV_APPS}}</a>
+      <a href="{{HOME}}#download">{{NAV_DOWNLOAD}}</a>
       <a href="{{HOME}}#principles">{{NAV_PRINCIPLES}}</a>
       <a href="{{HOME}}#install">{{NAV_INSTALL}}</a>
       <a href="{{HOME}}#projects">{{NAV_PROJECTS}}</a>
@@ -155,7 +156,7 @@ HUB_BODY = '''<body>
           <h1>{{HERO_H1}}</h1>
           <p class="lead">{{HERO_LEAD}}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#app" data-confetti>
+            <a class="btn btn-primary" href="#download" data-confetti>
               {{CTA_APPS}}
               {{ARROW_DOWN}}
             </a>
@@ -201,22 +202,13 @@ HUB_BODY = '''<body>
             <p class="section-lead">{{DOWNLOAD_LEAD}}</p>
           </header>
 
-          <p class="download-reco" data-os-reco aria-live="polite"
-             data-os-windows="{{RECO_WINDOWS}}"
-             data-os-macos="{{RECO_MACOS}}"
-             data-os-linux="{{RECO_LINUX}}"
-             data-os-ios="{{RECO_IOS}}"
-             data-os-android="{{RECO_ANDROID}}"
-             data-os-web="{{RECO_WEB}}">
-            <span class="download-reco__dot" aria-hidden="true"></span>
-            <span data-os-reco-text>{{RECO_DEFAULT}}</span>
-          </p>
+          {{OS_PICKER}}
 
-          <div class="download-grid" data-reco-label="{{RECO_BADGE}}">
+          <div class="dl-grid">
             {{DOWNLOAD_CARDS}}
           </div>
 
-          <p class="download-note">{{DOWNLOAD_NOTE}}</p>
+          <p class="download-note">{{DOWNLOAD_NOTE}} <a class="link-quiet" href="#install">{{PWA_LINK}}</a></p>
         </section>
 
         <div class="app-grid">
@@ -299,11 +291,11 @@ APP_BODY = '''<body>
           <h1>{{NAME}}</h1>
           <p class="lead">{{LEAD}}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="{{LIVE}}" target="_blank" rel="noopener">
-              {{OPEN_APP}} {{ARROW_SVG}} <span class="sr-only">{{OPENS_NEW}}</span>
+            <a class="btn btn-primary" href="#download">
+              {{HERO_DOWNLOAD}} {{ARROW_DOWN}}
             </a>
-            <a class="btn btn-ghost" href="{{REPO}}" target="_blank" rel="noopener">
-              {{CODE_GITHUB}} {{ARROW_SVG}} <span class="sr-only">{{OPENS_NEW}}</span>
+            <a class="btn btn-ghost" href="{{LIVE}}" target="_blank" rel="noopener">
+              {{OPEN_APP}} {{ARROW_SVG}} <span class="sr-only">{{OPENS_NEW}}</span>
             </a>
           </div>
           <ul class="hero-facts">{{FACTS}}</ul>
@@ -319,6 +311,21 @@ APP_BODY = '''<body>
               <img src="{{BASE}}assets/apps/{{SLUG}}/{{ICON}}" alt="" width="64" height="64">
             </span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-download" id="download" aria-labelledby="app-download-title">
+      <div class="wrap">
+        <div class="dl-panel reveal" style="--accent:{{ACCENT}}; --accent-soft:{{SOFT}}">
+          <header class="section-head download-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> {{DOWNLOAD_EYEBROW}}</p>
+            <h2 id="app-download-title">{{DOWNLOAD_H2}}</h2>
+            <p class="section-lead">{{DOWNLOAD_LEAD}}</p>
+          </header>
+          {{OS_PICKER}}
+          {{DOWNLOAD_CARD}}
+          <p class="download-note">{{DOWNLOAD_NOTE}} <a class="link-quiet" href="{{PWA_HREF}}">{{PWA_LINK}}</a></p>
         </div>
       </div>
     </section>

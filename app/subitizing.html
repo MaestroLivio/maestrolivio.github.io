@@ -52,7 +52,7 @@
   "name": "Il colpo d'occhio",
   "url": "https://maestrolivio.github.io/subitizing/",
   "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Web",
+  "operatingSystem": "Windows, macOS, Android, Web",
   "inLanguage": "it",
   "description": "Tre videolezioni da dieci minuti e sei moduli ciascuna, da 0–20 in prima a 0–50 e 0–100 in seconda, con otto clip dei passaggi chiave. I giochi «Allena il flash» e «Indovinelli» allenano il riconoscimento delle quantità senza contare uno a uno.",
   "isAccessibleForFree": true
@@ -80,8 +80,9 @@
 
     <nav class="site-nav" aria-label="Navigazione principale">
       <a href="../index.html#app">App</a>
+      <a href="../index.html#download">Download</a>
       <a href="../index.html#principles">Principi</a>
-      <a href="../index.html#install">Installazione</a>
+      <a href="../index.html#install">Installazione PWA</a>
       <a href="../index.html#projects">Progetti</a>
       <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
         GitHub
@@ -91,7 +92,7 @@
     </nav>
 
     <div class="header-tools">
-      <a class="lang-switch" href="../en/app/subitizing.html" data-set-lang="en" hreflang="en" lang="en" aria-label="Passa alla versione inglese">EN</a>
+      <a class="lang-switch" href="../en/app/subitizing.html" data-set-lang="en" hreflang="en" lang="en" aria-label="Passa alla versione inglese (EN)">EN</a>
     </div>
   </div>
 </header>
@@ -105,11 +106,11 @@
           <h1>Il colpo d'occhio</h1>
           <p class="lead">Tre videolezioni da dieci minuti e sei moduli ciascuna, da 0–20 in prima a 0–50 e 0–100 in seconda, con otto clip dei passaggi chiave. I giochi «Allena il flash» e «Indovinelli» allenano il riconoscimento delle quantità senza contare uno a uno.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener">
-              Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            <a class="btn btn-primary" href="#download">
+              Scarica per il tuo sistema <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/subitizing" target="_blank" rel="noopener">
-              Codice su GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener">
+              Apri app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(si apre in una nuova scheda)</span>
             </a>
           </div>
           <ul class="hero-facts"><li>PWA installabile</li><li>Offline dopo la prima visita</li><li>Nessun tracciamento</li></ul>
@@ -129,6 +130,48 @@
               <img src="../assets/apps/subitizing/icon.png" alt="" width="64" height="64">
             </span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-download" id="download" aria-labelledby="app-download-title">
+      <div class="wrap">
+        <div class="dl-panel reveal" style="--accent:#8a6208; --accent-soft:#f8f0dc">
+          <header class="section-head download-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> Download</p>
+            <h2 id="app-download-title">Scarica e installa</h2>
+            <p class="section-lead">Rileviamo il sistema operativo e prepariamo il pulsante giusto: un click e parte il download dell'ultima release. Ogni app elenca anche le altre versioni, per sceglierne una diversa.</p>
+          </header>
+          <div class="os-picker">
+            <p class="os-picker__label" id="os-picker-label">Mostra i download per</p>
+            <div class="os-picker__options" role="group" aria-labelledby="os-picker-label">
+              <button type="button" class="os-pick" data-os-pick="auto" aria-pressed="true">Rilevato automaticamente</button>
+              <button type="button" class="os-pick" data-os-pick="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="os-pick" data-os-pick="macos" aria-pressed="false">macOS</button>
+              <button type="button" class="os-pick" data-os-pick="android" aria-pressed="false">Android</button>
+              <button type="button" class="os-pick" data-os-pick="chromeos" aria-pressed="false">ChromeOS</button>
+              <button type="button" class="os-pick" data-os-pick="linux" aria-pressed="false">Linux</button>
+              <button type="button" class="os-pick" data-os-pick="ios" aria-pressed="false">iPhone e iPad</button>
+            </div>
+            <p class="os-status" data-os-status aria-live="polite"></p>
+          </div>
+          <div class="dl-card dl-card--flat" id="dl-subitizing" data-dl-card data-dl-page="https://github.com/MaestroLivio/subitizing/releases/tag/v1.0.3" data-dl-href-windows="https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-Windows-x64-1.0.3-Setup.exe" data-dl-btn-windows="Scarica per Windows" data-dl-hint-windows="Windows 10/11 — Installer (64 bit) · 274 MB" data-dl-href-macos="https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-macOS-ARM64-1.0.3.dmg" data-dl-btn-macos="Scarica per macOS" data-dl-hint-macos="macOS — DMG (Apple Silicon) · 275 MB" data-dl-href-android="https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-Android.apk" data-dl-btn-android="Scarica per Android" data-dl-hint-android="Android — APK · 166 MB" data-dl-href-chromeos="https://maestrolivio.github.io/subitizing/" data-dl-btn-chromeos="Apri online" data-dl-hint-chromeos="Per questo sistema non c&#x27;è un installer nativo: l&#x27;app resta disponibile nel browser." data-dl-href-linux="https://maestrolivio.github.io/subitizing/" data-dl-btn-linux="Apri online" data-dl-hint-linux="Per questo sistema non c&#x27;è un installer nativo: l&#x27;app resta disponibile nel browser." data-dl-href-ios="https://maestrolivio.github.io/subitizing/" data-dl-btn-ios="Apri online" data-dl-hint-ios="Per questo sistema non c&#x27;è un installer nativo: l&#x27;app resta disponibile nel browser." style="--accent:#8a6208; --accent-soft:#f8f0dc">
+                            <a class="btn btn-primary dl-btn" href="https://github.com/MaestroLivio/subitizing/releases/tag/v1.0.3" data-dl-primary >
+                <span class="btn-label">Scarica l'ultima versione</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+              </a>
+              <p class="dl-hint" data-dl-hint></p>
+              <details class="dl-alt">
+                <summary>Altre versioni e formati</summary>
+                <ul class="dl-alt-list">
+                  <li><a href="https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-macOS-ARM64-1.0.3.zip">macOS — ZIP (Apple Silicon) · 270 MB</a></li>
+                </ul>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/subitizing/releases/tag/v1.0.3">Tutte le versioni su GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </details>
+              <p class="dl-caveat">Su un Mac con processore Intel non c'è un installer: usa la versione online.</p>
+              <p class="dl-online"><a class="link-quiet" href="https://maestrolivio.github.io/subitizing/" target="_blank" rel="noopener">Apri online <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+            </div>
+          <p class="download-note">Gli installer sono la scelta consigliata. Se preferisci non installare, ogni app funziona anche online come PWA; CAA Writer fa eccezione: online è solo una demo. <a class="link-quiet" href="../index.html#install">Come installare la PWA</a></p>
         </div>
       </div>
     </section>
@@ -220,7 +263,7 @@
           <dd>Sottotitoli nelle videolezioni e controlli da tastiera</dd>
           <dt>Lingua</dt>
           <dd>Interfaccia e voce italiane</dd></dl>
-        <p class="source-note">Dati e funzioni sono adattati dal repository GitHub originale e si riferiscono alla versione pubblicata a novembre 2026.</p>
+        <p class="source-note">Dati e funzioni sono adattati dal repository GitHub originale e si riferiscono all'ultima versione pubblicata.</p>
       </div>
     </section>
 
