@@ -4,6 +4,11 @@ Sito statico che presenta le app didattiche pubblicate su
 `https://maestrolivio.github.io` e rimanda alle repository originali su
 `https://github.com/MaestroLivio`.
 
+> [!WARNING]
+> **Le applicazioni sono in sviluppo iniziale.** Puoi scaricarle e usarle a
+> tuo rischio: alcune funzioni possono cambiare o non funzionare ancora come
+> previsto. Lo stesso avviso è ripetuto sul sito, nella sezione dei download.
+
 ## Le PWA ospitate
 
 | App | URL pubblico | Repository |

@@ -1,7 +1,7 @@
 /* Service worker del sito hub: navigazioni dalla rete con fallback offline,
    risorse statiche dalla cache con aggiornamento in background. */
 
-const CACHE = "maestro-livio-hub-v10";
+const CACHE = "maestro-livio-hub-v11";
 
 const SHELL = [
   "./",
@@ -10,9 +10,9 @@ const SHELL = [
   "./en/index.html",
   "./404.html",
   "./manifest.webmanifest",
-  "./assets/styles.css?v=10",
-  "./assets/motion.css?v=10",
-  "./assets/app.js?v=10",
+  "./assets/styles.css?v=11",
+  "./assets/motion.css?v=11",
+  "./assets/app.js?v=11",
   "./assets/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

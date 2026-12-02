@@ -202,6 +202,8 @@ HUB_BODY = '''<body>
             <p class="section-lead">{{DOWNLOAD_LEAD}}</p>
           </header>
 
+          {{DEV_WARNING}}
+
           {{OS_PICKER}}
 
           <div class="dl-grid">
@@ -323,6 +325,7 @@ APP_BODY = '''<body>
             <h2 id="app-download-title">{{DOWNLOAD_H2}}</h2>
             <p class="section-lead">{{DOWNLOAD_LEAD}}</p>
           </header>
+          {{DEV_WARNING}}
           {{OS_PICKER}}
           {{DOWNLOAD_CARD}}
           <p class="download-note">{{DOWNLOAD_NOTE}} <a class="link-quiet" href="{{PWA_HREF}}">{{PWA_LINK}}</a></p>

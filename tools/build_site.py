@@ -34,7 +34,7 @@ SITE = "https://maestrolivio.github.io"
 TODAY = "2026-12-01"
 
 # Cambia insieme a CACHE in sw.js quando cambiano CSS o JavaScript.
-ASSET_V = "10"
+ASSET_V = "11"
 
 RELEASES = {"it": build_releases("it"), "en": build_releases("en")}
 
@@ -92,6 +92,22 @@ def marquee_html(lang):
         '<div class="marquee" aria-hidden="true">\n'
         '      <div class="marquee__track">%s%s</div>\n'
         "    </div>" % (one, one)
+    )
+
+
+WARN_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M12 4 2.6 20h18.8L12 4Zm0 5.6v5.2m0 3v.6"/></svg>'
+)
+
+
+def dev_warning_html(lang):
+    ui = UI[lang]
+    return (
+        '<div class="dev-warning" role="note">\n'
+        '            <p class="dev-warning__title">%s<span>%s</span></p>\n'
+        '            <p class="dev-warning__text">%s</p>\n'
+        "          </div>" % (WARN_ICON, t(ui["dev_warning_title"]), t(ui["dev_warning"]))
     )
 
 
@@ -548,6 +564,7 @@ def hub_page(lang):
         DOWNLOAD_EYEBROW=t(hub["download_eyebrow"]),
         DOWNLOAD_H2=t(hub["download_h2"]),
         DOWNLOAD_LEAD=t(hub["download_lead"]),
+        DEV_WARNING=dev_warning_html(lang),
         OS_PICKER=os_picker_html(lang),
         DOWNLOAD_CARDS=download_cards_html(lang, base, app_dir),
         DOWNLOAD_NOTE=t(hub["download_note"]),
@@ -637,6 +654,7 @@ def app_page(lang, app):
         DOWNLOAD_EYEBROW=t(HUB[lang]["download_eyebrow"]),
         DOWNLOAD_H2=t(ui["download_h2_app"]),
         DOWNLOAD_LEAD=t(HUB[lang]["download_lead"]),
+        DEV_WARNING=dev_warning_html(lang),
         OS_PICKER=os_picker_html(lang),
         DOWNLOAD_CARD=download_card_html(lang, app, base, app_dir, compact=True),
         DOWNLOAD_NOTE=t(HUB[lang]["download_note"]),
@@ -732,8 +750,8 @@ NOT_FOUND = '''<!doctype html>
   <meta name="robots" content="noindex">
   <title>Pagina non trovata — Maestro Livio</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=10">
-  <link rel="stylesheet" href="/assets/motion.css?v=10">
+  <link rel="stylesheet" href="/assets/styles.css?v=11">
+  <link rel="stylesheet" href="/assets/motion.css?v=11">
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -749,7 +767,7 @@ NOT_FOUND = '''<!doctype html>
       <a class="btn btn-ghost" href="/en/" lang="en">English home</a>
     </div>
   </main>
-  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/app.js?v=11" defer></script>
 </body>
 </html>
 '''

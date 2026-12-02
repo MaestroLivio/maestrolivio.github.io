@@ -521,6 +521,46 @@ body {
   white-space: nowrap;
 }
 
+/* avviso: le app sono in sviluppo iniziale */
+.dev-warning {
+  display: grid;
+  gap: .35rem;
+  margin: 1.3rem 0 0;
+  padding: .9rem 1rem;
+  border: 1px solid #e7c267;
+  border-left: 4px solid #b3760b;
+  border-radius: 14px;
+  background: #fff6dd;
+  color: #5c3f00;
+}
+
+.dev-warning__title {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dev-warning__title svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dev-warning__text {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.55;
+}
+
 /* -------------------------------------------------------- card delle app */
 
 .app-card {
