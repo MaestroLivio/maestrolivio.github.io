@@ -9,7 +9,7 @@ Sito statico che presenta le app didattiche pubblicate su
 > tuo rischio: alcune funzioni possono cambiare o non funzionare ancora come
 > previsto. Lo stesso avviso è ripetuto sul sito, nella sezione dei download.
 
-## Le PWA ospitate
+## Le app ospitate
 
 | App | URL pubblico | Repository |
 | --- | --- | --- |
@@ -19,13 +19,16 @@ Sito statico che presenta le app didattiche pubblicate su
 | Il colpo d'occhio — Subitizing | <https://maestrolivio.github.io/subitizing/> | <https://github.com/MaestroLivio/subitizing> |
 | CubiLab 3D | <https://maestrolivio.github.io/CubiLab/> | <https://github.com/MaestroLivio/CubiLab> |
 | CAA Writer | <https://maestrolivio.github.io/CAAWriter/> | <https://github.com/MaestroLivio/caa-writer> |
+| ElephantCoding | <https://maestrolivio.github.io/ElephantCoding/> | <https://github.com/MaestroLivio/ElephantCoding> |
 
 Le descrizioni, i numeri e le funzionalità pubblicati nel sito sono adattati
-dalle repository e dai contenuti dei sei progetti. La sezione «Altri progetti»
-presenta invece Lumeria ed ElephantCoding, che non sono pubblicati come PWA ma
-come applicazioni desktop o progetti in sviluppo. Di CAA Writer il sito propone
-l'app desktop per Windows e macOS: la versione web e la PWA sono solo
-dimostrative e non sostituiscono l'app installata.
+dalle repository e dai contenuti dei sette progetti. La sezione «Altri progetti»
+presenta invece Lumeria, che non è pubblicato come PWA ma come applicazione
+desktop in sviluppo. ElephantCoding è un gioco 3D in Godot: la build web è
+online su GitHub Pages, mentre le versioni desktop e Android si scaricano dalle
+release. Di CAA Writer il sito propone l'app desktop per Windows e macOS: la
+versione web e la PWA sono solo dimostrative e non sostituiscono l'app
+installata.
 
 ## Struttura
 
@@ -40,7 +43,8 @@ dimostrative e non sostituiscono l'app installata.
 │   ├── ritmolab.html
 │   ├── subitizing.html
 │   ├── cubilab.html
-│   └── caawriter.html
+│   ├── caawriter.html
+│   └── elephantcoding.html
 ├── en/app/                     # schede delle app in inglese
 ├── 404.html                    # pagina di errore di GitHub Pages
 ├── manifest.webmanifest        # manifest del sito hub
@@ -53,7 +57,7 @@ dimostrative e non sostituiscono l'app installata.
 │   ├── app.js                  # reveal, download per sistema, lingua, coriandoli
 │   ├── favicon.svg
 │   ├── icons/                  # icone del sito hub
-│   └── apps/                   # icone e anteprime delle sei app
+│   └── apps/                   # icone e anteprime delle sette app
 ├── tools/                      # generatore dei file HTML (non pubblicato)
 │   ├── content_apps.py
 │   ├── content_ui.py
@@ -113,7 +117,7 @@ python3 tools/sync_releases.py   # riscarica le ultime release nel JSON
 python3 tools/build_site.py      # rigenera le pagine con i nuovi link
 ```
 
-`sync_releases.py` legge `releases/latest` dei sei repository, sceglie i file
+`sync_releases.py` legge `releases/latest` dei sette repository, sceglie i file
 utili (installer, DMG, APK, ZIP ChromeOS, pacchetti Linux) e scarta checksum e
 metadati. `content_releases.py` decide poi il pacchetto principale per sistema:
 installer per Windows, DMG per macOS (Apple Silicon quando disponibile), APK
@@ -127,6 +131,9 @@ Casi particolari gestiti dal sito:
   `x64` (per ora Semantica in Gioco); altrimenti il sito lo dichiara.
 - L'APK Android di CAA Writer non è firmato: resta elencato come test, ma il
   pulsante principale riporta alla demo.
+- ElephantCoding pubblica un APK Android `debug`: è elencato come test, mentre
+  la versione web si apre online e le build desktop hanno il pulsante
+  principale.
 - La versione web e la PWA di CAA Writer sono dimostrative: per usare l'app
   serve l'installazione desktop.
 

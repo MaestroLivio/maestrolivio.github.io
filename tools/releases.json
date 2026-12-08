@@ -1,60 +1,61 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-08",
   "source": "GitHub REST API, releases/latest",
   "apps": {
     "sillabe": {
       "repo": "MaestroLivio/SillabeInGioco",
-      "tag": "v2.13.0",
-      "version": "2.13.0",
-      "name": "v2.13.0",
-      "page": "https://github.com/MaestroLivio/SillabeInGioco/releases/tag/v2.13.0",
+      "tag": "v2.13.2",
+      "version": "2.13.2",
+      "name": "v2.13.2",
+      "page": "https://github.com/MaestroLivio/SillabeInGioco/releases/tag/v2.13.2",
       "latest": "https://github.com/MaestroLivio/SillabeInGioco/releases/latest",
-      "published": "2026-12-01",
+      "published": "2026-12-02",
       "assets": [
         {
-          "name": "SillabeInGioco-Setup-2.13.0.exe",
-          "size": 105255024,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/SillabeInGioco-Setup-2.13.0.exe",
+          "name": "SillabeInGioco-Setup-2.13.2.exe",
+          "size": 105257713,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/SillabeInGioco-Setup-2.13.2.exe",
           "os": "windows",
           "kind": "installer",
           "arch": "x64"
         },
         {
-          "name": "SillabeInGioco-Portable-2.13.0.exe",
-          "size": 104981065,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/SillabeInGioco-Portable-2.13.0.exe",
+          "name": "SillabeInGioco-Portable-2.13.2.exe",
+          "size": 104983711,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/SillabeInGioco-Portable-2.13.2.exe",
           "os": "windows",
           "kind": "portable",
           "arch": "x64"
         },
         {
-          "name": "Sillabe.in.Gioco-2.13.0-arm64.dmg",
-          "size": 133285441,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/Sillabe.in.Gioco-2.13.0-arm64.dmg",
+          "name": "Sillabe.in.Gioco-2.13.2-arm64.dmg",
+          "size": 133271185,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/Sillabe.in.Gioco-2.13.2-arm64.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "arm64"
         },
         {
-          "name": "Sillabe.in.Gioco-2.13.0-arm64-mac.zip",
-          "size": 121991965,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/Sillabe.in.Gioco-2.13.0-arm64-mac.zip",
+          "name": "Sillabe.in.Gioco-2.13.2-arm64-mac.zip",
+          "size": 121994261,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/Sillabe.in.Gioco-2.13.2-arm64-mac.zip",
           "os": "macos",
           "kind": "zip",
           "arch": "arm64"
         },
         {
-          "name": "SillabeInGioco-Android-2.13.0.apk",
-          "size": 4015398,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/SillabeInGioco-Android-2.13.0.apk",
+          "name": "SillabeInGioco-Android-2.13.2.apk",
+          "size": 4015385,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/SillabeInGioco-Android-2.13.2.apk",
           "os": "android",
           "kind": "apk",
-          "signed": true
+          "signed": true,
+          "debug": false
         },
         {
-          "name": "SillabeInGioco-ChromeOS-v2.13.0.zip",
-          "size": 26116297,
-          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.0/SillabeInGioco-ChromeOS-v2.13.0.zip",
+          "name": "SillabeInGioco-ChromeOS-v2.13.2.zip",
+          "size": 26116758,
+          "url": "https://github.com/MaestroLivio/SillabeInGioco/releases/download/v2.13.2/SillabeInGioco-ChromeOS-v2.13.2.zip",
           "os": "chromeos",
           "kind": "zip",
           "arch": null
@@ -63,51 +64,75 @@
     },
     "semantica": {
       "repo": "MaestroLivio/SemanticaInGioco",
-      "tag": "v1.4.0",
-      "version": "1.4.0",
-      "name": "Semantica in Gioco 1.4.0",
-      "page": "https://github.com/MaestroLivio/SemanticaInGioco/releases/tag/v1.4.0",
+      "tag": "v1.6.1",
+      "version": "1.6.1",
+      "name": "Semantica in Gioco v1.6.1",
+      "page": "https://github.com/MaestroLivio/SemanticaInGioco/releases/tag/v1.6.1",
       "latest": "https://github.com/MaestroLivio/SemanticaInGioco/releases/latest",
-      "published": "2026-11-29",
+      "published": "2026-12-03",
       "assets": [
         {
-          "name": "semantica-in-gioco-1.4.0-windows-x64-installer.exe",
-          "size": 239897004,
-          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.4.0/semantica-in-gioco-1.4.0-windows-x64-installer.exe",
+          "name": "semantica-in-gioco-1.6.1-windows-x64-installer.exe",
+          "size": 243034151,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-windows-x64-installer.exe",
           "os": "windows",
           "kind": "installer",
           "arch": "x64"
         },
         {
-          "name": "semantica-in-gioco-1.4.0-mac-arm64.dmg",
-          "size": 297200351,
-          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.4.0/semantica-in-gioco-1.4.0-mac-arm64.dmg",
+          "name": "semantica-in-gioco-1.6.1-mac-arm64.dmg",
+          "size": 297167370,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-mac-arm64.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "arm64"
         },
         {
-          "name": "semantica-in-gioco-1.4.0-mac-x64.dmg",
-          "size": 304040256,
-          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.4.0/semantica-in-gioco-1.4.0-mac-x64.dmg",
+          "name": "semantica-in-gioco-1.6.1-mac-x64.dmg",
+          "size": 304099435,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-mac-x64.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "x64"
         },
         {
-          "name": "semantica-in-gioco-1.4.0-mac-arm64.zip",
-          "size": 286154647,
-          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.4.0/semantica-in-gioco-1.4.0-mac-arm64.zip",
+          "name": "semantica-in-gioco-1.6.1-mac-arm64.zip",
+          "size": 286171264,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-mac-arm64.zip",
           "os": "macos",
           "kind": "zip",
           "arch": "arm64"
         },
         {
-          "name": "semantica-in-gioco-1.4.0-mac-x64.zip",
-          "size": 293062893,
-          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.4.0/semantica-in-gioco-1.4.0-mac-x64.zip",
+          "name": "semantica-in-gioco-1.6.1-mac-x64.zip",
+          "size": 293079508,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-mac-x64.zip",
           "os": "macos",
           "kind": "zip",
+          "arch": "x64"
+        },
+        {
+          "name": "semantica-in-gioco-1.6.1-linux-x86_64.AppImage",
+          "size": 300935974,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-linux-x86_64.AppImage",
+          "os": "linux",
+          "kind": "appimage",
+          "arch": "x64"
+        },
+        {
+          "name": "semantica-in-gioco-1.6.1-linux-amd64.deb",
+          "size": 160307624,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-linux-amd64.deb",
+          "os": "linux",
+          "kind": "deb",
+          "arch": "x64"
+        },
+        {
+          "name": "semantica-in-gioco-1.6.1-linux-x64.tar.gz",
+          "size": 294298715,
+          "url": "https://github.com/MaestroLivio/SemanticaInGioco/releases/download/v1.6.1/semantica-in-gioco-1.6.1-linux-x64.tar.gz",
+          "os": "linux",
+          "kind": "tar",
           "arch": "x64"
         }
       ]
@@ -143,50 +168,52 @@
           "url": "https://github.com/MaestroLivio/RitmoLab/releases/download/v1.6.0/RitmoLab-1.6.0-Android.apk",
           "os": "android",
           "kind": "apk",
-          "signed": true
+          "signed": true,
+          "debug": false
         }
       ]
     },
     "subitizing": {
       "repo": "MaestroLivio/subitizing",
-      "tag": "v1.0.3",
-      "version": "1.0.3",
-      "name": "Il colpo d’occhio v1.0.3",
-      "page": "https://github.com/MaestroLivio/subitizing/releases/tag/v1.0.3",
+      "tag": "v1.7.0",
+      "version": "1.7.0",
+      "name": "Il colpo d’occhio v1.7.0",
+      "page": "https://github.com/MaestroLivio/subitizing/releases/tag/v1.7.0",
       "latest": "https://github.com/MaestroLivio/subitizing/releases/latest",
-      "published": "2026-12-01",
+      "published": "2026-12-07",
       "assets": [
         {
-          "name": "Colpo-dOcchio-Windows-x64-1.0.3-Setup.exe",
-          "size": 287498368,
-          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-Windows-x64-1.0.3-Setup.exe",
+          "name": "Colpo-dOcchio-Windows-x64-1.7.0-Setup.exe",
+          "size": 367611749,
+          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.7.0/Colpo-dOcchio-Windows-x64-1.7.0-Setup.exe",
           "os": "windows",
           "kind": "installer",
           "arch": "x64"
         },
         {
-          "name": "Colpo-dOcchio-macOS-ARM64-1.0.3.dmg",
-          "size": 288692654,
-          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-macOS-ARM64-1.0.3.dmg",
+          "name": "Colpo-dOcchio-macOS-ARM64-1.7.0.dmg",
+          "size": 370072346,
+          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.7.0/Colpo-dOcchio-macOS-ARM64-1.7.0.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "arm64"
         },
         {
-          "name": "Colpo-dOcchio-macOS-ARM64-1.0.3.zip",
-          "size": 283388508,
-          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-macOS-ARM64-1.0.3.zip",
+          "name": "Colpo-dOcchio-macOS-ARM64-1.7.0.zip",
+          "size": 364122023,
+          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.7.0/Colpo-dOcchio-macOS-ARM64-1.7.0.zip",
           "os": "macos",
           "kind": "zip",
           "arch": "arm64"
         },
         {
           "name": "Colpo-dOcchio-Android.apk",
-          "size": 173830641,
-          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.0.3/Colpo-dOcchio-Android.apk",
+          "size": 261821306,
+          "url": "https://github.com/MaestroLivio/subitizing/releases/download/v1.7.0/Colpo-dOcchio-Android.apk",
           "os": "android",
           "kind": "apk",
-          "signed": true
+          "signed": true,
+          "debug": false
         }
       ]
     },
@@ -229,68 +256,130 @@
           "url": "https://github.com/MaestroLivio/CubiLab/releases/download/v1.1.0/CubiLab-3D-1.1.0-android.apk",
           "os": "android",
           "kind": "apk",
-          "signed": true
+          "signed": true,
+          "debug": false
         }
       ]
     },
     "caawriter": {
       "repo": "MaestroLivio/caa-writer",
-      "tag": "v0.16.6",
-      "version": "0.16.6",
-      "name": "CAA Writer v0.16.6",
-      "page": "https://github.com/MaestroLivio/caa-writer/releases/tag/v0.16.6",
+      "tag": "v0.18.1",
+      "version": "0.18.1",
+      "name": "CAA Writer v0.18.1",
+      "page": "https://github.com/MaestroLivio/caa-writer/releases/tag/v0.18.1",
       "latest": "https://github.com/MaestroLivio/caa-writer/releases/latest",
-      "published": "2026-11-27",
+      "published": "2026-12-05",
       "assets": [
         {
-          "name": "CAA-Writer_0.16.6_windows-x64-setup.exe",
-          "size": 159669696,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_windows-x64-setup.exe",
+          "name": "CAA-Writer_0.18.1_windows-x64-setup.exe",
+          "size": 159859149,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA-Writer_0.18.1_windows-x64-setup.exe",
           "os": "windows",
           "kind": "installer",
           "arch": "x64"
         },
         {
-          "name": "CAA.Writer_0.16.6_x64_en-US.msi",
-          "size": 209025874,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA.Writer_0.16.6_x64_en-US.msi",
+          "name": "CAA.Writer_0.18.1_x64_en-US.msi",
+          "size": 209308498,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA.Writer_0.18.1_x64_en-US.msi",
           "os": "windows",
           "kind": "msi",
           "arch": "x64",
           "locale": "en"
         },
         {
-          "name": "CAA.Writer_0.16.6_x64_it-IT.msi",
-          "size": 209027995,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA.Writer_0.16.6_x64_it-IT.msi",
+          "name": "CAA.Writer_0.18.1_x64_it-IT.msi",
+          "size": 209310619,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA.Writer_0.18.1_x64_it-IT.msi",
           "os": "windows",
           "kind": "msi",
           "arch": "x64",
           "locale": "it"
         },
         {
-          "name": "CAA-Writer_0.16.6_macos-arm64.dmg",
-          "size": 210415390,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_macos-arm64.dmg",
+          "name": "CAA-Writer_0.18.1_macos-arm64.dmg",
+          "size": 219472625,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA-Writer_0.18.1_macos-arm64.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "arm64"
         },
         {
-          "name": "CAA-Writer_0.16.6_macos-arm64.app.zip",
-          "size": 204268729,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_macos-arm64.app.zip",
+          "name": "CAA-Writer_0.18.1_macos-arm64.app.zip",
+          "size": 211881093,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA-Writer_0.18.1_macos-arm64.app.zip",
           "os": "macos",
           "kind": "zip",
           "arch": "arm64"
         },
         {
-          "name": "CAA-Writer_0.16.6_android-universal-unsigned.apk",
-          "size": 61189386,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.16.6/CAA-Writer_0.16.6_android-universal-unsigned.apk",
+          "name": "CAA-Writer_0.18.1_android-universal.apk",
+          "size": 215148733,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.18.1/CAA-Writer_0.18.1_android-universal.apk",
           "os": "android",
           "kind": "apk",
-          "signed": false
+          "signed": true,
+          "debug": false
+        }
+      ]
+    },
+    "elephantcoding": {
+      "repo": "MaestroLivio/ElephantCoding",
+      "tag": "v0.2.0",
+      "version": "0.2.0",
+      "name": "ElephantCoding 0.2.0",
+      "page": "https://github.com/MaestroLivio/ElephantCoding/releases/tag/v0.2.0",
+      "latest": "https://github.com/MaestroLivio/ElephantCoding/releases/latest",
+      "published": "2026-12-03",
+      "assets": [
+        {
+          "name": "ElephantCoding-0.2.0-Windows-x86_64-Setup.exe",
+          "size": 27429627,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Windows-x86_64-Setup.exe",
+          "os": "windows",
+          "kind": "installer",
+          "arch": "x64"
+        },
+        {
+          "name": "ElephantCoding-0.2.0-macOS-universal.dmg",
+          "size": 67959079,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-macOS-universal.dmg",
+          "os": "macos",
+          "kind": "dmg",
+          "arch": "universal"
+        },
+        {
+          "name": "ElephantCoding-0.2.0-macOS-universal.zip",
+          "size": 60056668,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-macOS-universal.zip",
+          "os": "macos",
+          "kind": "zip",
+          "arch": "universal"
+        },
+        {
+          "name": "ElephantCoding-0.2.0-Android-arm64-debug.apk",
+          "size": 28793254,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Android-arm64-debug.apk",
+          "os": "android",
+          "kind": "apk",
+          "signed": false,
+          "debug": true
+        },
+        {
+          "name": "ElephantCoding-0.2.0-Linux-x86_64.deb",
+          "size": 28797830,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Linux-x86_64.deb",
+          "os": "linux",
+          "kind": "deb",
+          "arch": "x64"
+        },
+        {
+          "name": "ElephantCoding-0.2.0-Linux-x86_64.tar.gz",
+          "size": 28907843,
+          "url": "https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Linux-x86_64.tar.gz",
+          "os": "linux",
+          "kind": "tar",
+          "arch": "x64"
         }
       ]
     }

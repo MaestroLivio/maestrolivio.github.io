@@ -40,11 +40,13 @@ LABELS = {
         "rpm": "RPM",
         "tar": "Archivio",
         "arm64": "Apple Silicon",
+        "universal": "universale",
         "x64_mac": "Intel",
         "x64": "64 bit",
         "it": "italiano",
         "en": "inglese",
         "unsigned": "non firmato, solo test",
+        "debug": "debug, solo test",
     },
     "en": {
         "windows": "Windows 10/11",
@@ -64,11 +66,13 @@ LABELS = {
         "rpm": "RPM",
         "tar": "Archive",
         "arm64": "Apple Silicon",
+        "universal": "universal",
         "x64_mac": "Intel",
         "x64": "64-bit",
         "it": "Italian",
         "en": "English",
         "unsigned": "unsigned, testing only",
+        "debug": "debug build, testing only",
     },
 }
 
@@ -128,7 +132,9 @@ def asset_label(item, lang, with_size=True):
         details.append(arch)
     if item.get("locale"):
         details.append(LABELS[lang].get(item["locale"], item["locale"]))
-    if item.get("signed") is False:
+    if item.get("debug"):
+        details.append(LABELS[lang]["debug"])
+    elif item.get("signed") is False:
         details.append(LABELS[lang]["unsigned"])
     text = "%s — %s" % (parts[0], parts[1])
     if details:
@@ -206,7 +212,10 @@ def build(lang):
                     }
                 )
 
-        mac_intel = any(a["os"] == "macos" and a.get("arch") == "x64" for a in assets)
+        mac_intel = any(
+            a["os"] == "macos" and a.get("arch") in ("x64", "universal")
+            for a in assets
+        )
 
         result[slug] = {
             "repo": release.get("repo"),

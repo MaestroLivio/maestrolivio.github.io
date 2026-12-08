@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>ElephantCoding — Maestro Livio</title>
+  <meta name="description" content="Nilo the little elephant who programs: 90 missions in 9 worlds to learn computational thinking, logic and mathematics from age 4 to 14. Pictogram commands gradually become Italian text, a deterministic simulator makes every run repeatable, and three 3D views support play. Play online in the browser or install it on Windows, macOS, Linux and Android.">
+  <link rel="canonical" href="https://maestrolivio.github.io/en/app/elephantcoding.html">
+  <link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/elephantcoding.html">
+  <link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/elephantcoding.html">
+  <link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/elephantcoding.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="Maestro Livio">
+  <meta property="og:title" content="ElephantCoding — Maestro Livio">
+  <meta property="og:description" content="Nilo the little elephant who programs: 90 missions in 9 worlds to learn computational thinking, logic and mathematics from age 4 to 14. Pictogram commands gradually become Italian text, a deterministic simulator makes every run repeatable, and three 3D views support play. Play online in the browser or install it on Windows, macOS, Linux and Android.">
+  <meta property="og:url" content="https://maestrolivio.github.io/en/app/elephantcoding.html">
+  <meta property="og:image" content="https://maestrolivio.github.io/assets/apps/elephantcoding/preview.jpg">
+  <meta property="og:image:alt" content="The ElephantCoding menu with the Play button, the command workshop, the teacher area and the 3D scene with Nilo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove("no-js");
+    root.classList.add("js");
+    try {
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || "")) return;
+      var q = new URLSearchParams(location.search);
+      var pref = q.get("lang");
+      if (pref === "it" || pref === "en") localStorage.setItem("ml-lang", pref);
+      else pref = localStorage.getItem("ml-lang");
+      var langs = navigator.languages || [];
+      var primary = langs[0] || navigator.language || "en";
+      var italian = /^it(-|$)/i.test(primary);
+      var want = pref || (italian ? "it" : "en");
+      if (want !== "en") location.replace("../../app/elephantcoding.html" + (location.hash || ""));
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../../assets/styles.css?v=11">
+  <link rel="stylesheet" href="../../assets/motion.css?v=11">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ElephantCoding",
+  "url": "https://maestrolivio.github.io/ElephantCoding/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, macOS, Android, Web",
+  "inLanguage": "it",
+  "description": "Nilo the little elephant who programs: 90 missions in 9 worlds to learn computational thinking, logic and mathematics from age 4 to 14. Pictogram commands gradually become Italian text, a deterministic simulator makes every run repeatable, and three 3D views support play. Play online in the browser or install it on Windows, macOS, Linux and Android.",
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#top" aria-label="Maestro Livio — didactic apps, back to start">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="15" fill="#1f5c4a"/>
+        <path d="M13 21.5c6.3-2.8 12.7-1.9 19 2.2v20.6c-6.3-4.1-12.7-5-19-2.2V21.5Z" fill="#f6f1e7"/>
+        <path d="M51 21.5c-6.3-2.8-12.7-1.9-19 2.2v20.6c6.3-4.1 12.7-5 19-2.2V21.5Z" fill="#f6f1e7" opacity=".9"/>
+        <path d="M32 23.7v20.6" stroke="#1f5c4a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="4.5" fill="#e8b64c"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Maestro Livio</strong>
+        <span>Didactic apps</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#app">Apps</a>
+      <a href="../index.html#download">Download</a>
+      <a href="../index.html#principles">Principles</a>
+      <a href="../index.html#install">PWA install</a>
+      <a href="../index.html#projects">Projects</a>
+      <a class="nav-github" href="https://github.com/MaestroLivio" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="lang-switch" href="../../app/elephantcoding.html" data-set-lang="it" hreflang="it" lang="it" aria-label="Switch to the Italian version (IT)">IT</a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero app-hero">
+      <span class="hero-blob b1" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Computational thinking in 3D</p>
+          <h1>ElephantCoding</h1>
+          <p class="lead">Nilo the little elephant who programs: 90 missions in 9 worlds to learn computational thinking, logic and mathematics from age 4 to 14. Pictogram commands gradually become Italian text, a deterministic simulator makes every run repeatable, and three 3D views support play. Play online in the browser or install it on Windows, macOS, Linux and Android.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">
+              Download for your device <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/ElephantCoding/" target="_blank" rel="noopener">
+              Open app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg> <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+          <ul class="hero-facts"><li>Installable PWA</li><li>Offline after the first visit</li><li>No tracking</li></ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="playground app-playground">
+            <span class="doodle doodle-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.9l6.1-.8L12 2.5z"/></svg></span>
+            <span class="doodle doodle-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg></span>
+            <span class="doodle doodle-squiggle" aria-hidden="true"><svg viewBox="0 0 70 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 26c8-20 16 10 24-6s14 12 22-4 10 2 16 0"/></svg></span>
+            <span class="doodle doodle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+            <span class="doodle doodle-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
+            <figure class="app-hero-media">
+              <img src="../../assets/apps/elephantcoding/preview.jpg" alt="The ElephantCoding menu with the Play button, the command workshop, the teacher area and the 3D scene with Nilo." width="1200" height="900">
+            </figure>
+            <span class="floating-icon" aria-hidden="true">
+              <img src="../../assets/apps/elephantcoding/icon.png" alt="" width="64" height="64">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-download" id="download" aria-labelledby="app-download-title">
+      <div class="wrap">
+        <div class="dl-panel reveal" style="--accent:#155e75; --accent-soft:#e0f1f5">
+          <header class="section-head download-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> Download</p>
+            <h2 id="app-download-title">Download and install</h2>
+            <p class="section-lead">We detect your operating system and prepare the right button: one click downloads the latest release. Every app also lists the other versions, so you can choose a different one.</p>
+          </header>
+          <div class="dev-warning" role="note">
+            <p class="dev-warning__title"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2.6 20h18.8L12 4Zm0 5.6v5.2m0 3v.6"/></svg><span>Applications in early development</span></p>
+            <p class="dev-warning__text">The apps are still in early development: you can download and use them at your own risk. Some features may change or may not yet work as expected.</p>
+          </div>
+          <div class="os-picker">
+            <p class="os-picker__label" id="os-picker-label">Show downloads for</p>
+            <div class="os-picker__options" role="group" aria-labelledby="os-picker-label">
+              <button type="button" class="os-pick" data-os-pick="auto" aria-pressed="true">Detected automatically</button>
+              <button type="button" class="os-pick" data-os-pick="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="os-pick" data-os-pick="macos" aria-pressed="false">macOS</button>
+              <button type="button" class="os-pick" data-os-pick="android" aria-pressed="false">Android</button>
+              <button type="button" class="os-pick" data-os-pick="chromeos" aria-pressed="false">ChromeOS</button>
+              <button type="button" class="os-pick" data-os-pick="linux" aria-pressed="false">Linux</button>
+              <button type="button" class="os-pick" data-os-pick="ios" aria-pressed="false">iPhone and iPad</button>
+            </div>
+            <p class="os-status" data-os-status aria-live="polite"></p>
+          </div>
+          <div class="dl-card dl-card--flat" id="dl-elephantcoding" data-dl-card data-dl-page="https://github.com/MaestroLivio/ElephantCoding/releases/tag/v0.2.0" data-dl-href-windows="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Windows-x86_64-Setup.exe" data-dl-btn-windows="Download for Windows" data-dl-hint-windows="Windows 10/11 — Installer (64-bit) · 26.2 MB" data-dl-href-macos="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-macOS-universal.dmg" data-dl-btn-macos="Download for macOS" data-dl-hint-macos="macOS — DMG (universal) · 64.8 MB" data-dl-href-android="https://maestrolivio.github.io/ElephantCoding/" data-dl-btn-android="Open online" data-dl-hint-android="Android has only a debug APK for testing: use the browser or a desktop version." data-dl-href-chromeos="https://maestrolivio.github.io/ElephantCoding/" data-dl-btn-chromeos="Open online" data-dl-hint-chromeos="There is no native installer for this system: the app remains available in the browser." data-dl-href-linux="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Linux-x86_64.deb" data-dl-btn-linux="Download for Linux" data-dl-hint-linux="Linux — DEB (64-bit) · 27.5 MB" data-dl-href-ios="https://maestrolivio.github.io/ElephantCoding/" data-dl-btn-ios="Open online" data-dl-hint-ios="There is no native installer for this system: the app remains available in the browser." style="--accent:#155e75; --accent-soft:#e0f1f5">
+                            <a class="btn btn-primary dl-btn" href="https://github.com/MaestroLivio/ElephantCoding/releases/tag/v0.2.0" data-dl-primary >
+                <span class="btn-label">Download the latest version</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+              </a>
+              <p class="dl-hint" data-dl-hint></p>
+              <details class="dl-alt">
+                <summary>Other versions and formats</summary>
+                <ul class="dl-alt-list">
+                  <li><a href="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-macOS-universal.zip">macOS — ZIP (universal) · 57.3 MB</a></li>
+                  <li><a href="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Android-arm64-debug.apk">Android — APK (debug build, testing only) · 27.5 MB</a></li>
+                  <li><a href="https://github.com/MaestroLivio/ElephantCoding/releases/download/v0.2.0/ElephantCoding-0.2.0-Linux-x86_64.tar.gz">Linux — Archive (64-bit) · 27.6 MB</a></li>
+                </ul>
+                <a class="link-quiet" href="https://github.com/MaestroLivio/ElephantCoding/releases/tag/v0.2.0">All versions on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </details>
+              
+              <p class="dl-online"><a class="link-quiet" href="https://maestrolivio.github.io/ElephantCoding/" target="_blank" rel="noopener">Open online <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+            </div>
+          <p class="download-note">Installers are the recommended choice. If you prefer not to install, every app also opens in the browser, as a PWA or web build; CAA Writer is the exception: online it is only a demo. <a class="link-quiet" href="../index.html#install">How to install the PWA</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="learn">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> What you learn</p>
+          <h2>Skills and activities</h2>
+        </header>
+
+        <ul class="chips app-chips" style="--accent:#155e75; --accent-soft:#e0f1f5" aria-label="ElephantCoding — at a glance"><li>90 missions</li><li>9 worlds</li><li>Online and desktop</li><li>Teacher area</li></ul>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>From pictograms to text</h3>
+            <p>The first worlds use large pictures, then players move on to Italian commands such as RIPETI, SE and FINCHÉ.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Nine worlds, ninety missions</h3>
+            <p>A path from kindergarten to lower secondary school, with goals, three progressive hints and accessibility notes.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Step-by-step replay</h3>
+            <p>A deterministic simulator separates the program from the renderer: the same sequence always produces the same events.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Three 3D views</h3>
+            <p>Fixed field, chase and first person, with touch, mouse and keyboard controls; panels collapse with one tap.</p>
+          </li>
+          <li class="feature-card reveal">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <h3>Teacher area</h3>
+            <p>A class overview, evidence for each mission, an optional local PIN and JSON export.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="how-it-works">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> How it works</p>
+          <h2>The journey in four steps</h2>
+        </header>
+        <ol class="steps-custom"><li>
+              <span class="step-nr" aria-hidden="true">1</span>
+              <h3>Choose a world</h3>
+              <p>Open the world that suits the age: it starts with the savannah pictograms.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">2</span>
+              <h3>Build the program</h3>
+              <p>Drag the commands or type them in the editor, then press ESEGUI.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">3</span>
+              <h3>Watch and fix</h3>
+              <p>Follow the step-by-step replay and adjust the sequence.</p>
+            </li>
+            <li>
+              <span class="step-nr" aria-hidden="true">4</span>
+              <h3>Review progress</h3>
+              <p>The teacher area collects evidence from completed missions.</p>
+            </li></ol>
+      </div>
+    </section>
+
+    <section class="section app-detail" id="specs">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> Technical sheet</p>
+          <h2>App details</h2>
+        </header>
+        <dl class="app-specs"><dt>Publication</dt>
+          <dd>Web on GitHub Pages and Godot desktop apps</dd>
+          <dt>License</dt>
+          <dd>CC BY 4.0 for original content and code; Godot engine MIT</dd>
+          <dt>Audience</dt>
+          <dd>Age 4 to 14, from kindergarten to lower secondary school</dd>
+          <dt>Skills</dt>
+          <dd>Sequences, loops, coordinates, variables, functions and data</dd>
+          <dt>Technology</dt>
+          <dd>Godot 4.7, deterministic simulator, Italian DSL without eval</dd>
+          <dt>Devices</dt>
+          <dd>Browser with WebGL 2, Windows, macOS, Linux and Android</dd>
+          <dt>Accessibility</dt>
+          <dd>Always-on subtitles, large text, contrast and reduced motion</dd>
+          <dt>Privacy</dt>
+          <dd>No account, no advertising, no network requests</dd>
+          <dt>Language</dt>
+          <dd>Italian interface with optional system voice</dd></dl>
+        <p class="source-note">Data and features are adapted from the original GitHub repository and refer to the latest published release.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Try ElephantCoding now</h2>
+            <p>It runs in the browser, installs in a moment and stays available offline.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-ghost" href="https://maestrolivio.github.io/ElephantCoding/" target="_blank" rel="noopener">Open app <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/MaestroLivio/ElephantCoding" target="_blank" rel="noopener">Repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">Maestro Livio</p>
+      <p>Italian didactic apps, offline and accessible. Independent projects by Livio Luppino for school, study and family.</p>
+    </div>
+
+    <nav aria-label="Links to the apps">
+      <h2>Apps</h2>
+      <a href="sillabe.html">Syllables in Play</a>
+      <a href="semantica.html">Semantics in Play</a>
+      <a href="ritmolab.html">RitmoLab</a>
+      <a href="subitizing.html">The Quick Glance</a>
+      <a href="cubilab.html">CubiLab 3D</a>
+      <a href="caawriter.html">CAA Writer</a>
+      <a href="elephantcoding.html" aria-current="page">ElephantCoding</a>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="../index.html#principles">Principles</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../index.html#projects">Other projects</a>
+      <a href="https://github.com/MaestroLivio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Livio Luppino. Names, content and licences belong to their respective projects.</p>
+    <p>No cookies, no analytics, no requests to external services.</p>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-label-pause="Pause animations" data-label-play="Resume animations">Pause animations</button>
+  </div>
+</footer>
+
+  <script src="../../assets/app.js?v=11" defer></script>
+</body>
+</html>

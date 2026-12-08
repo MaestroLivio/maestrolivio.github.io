@@ -127,4 +127,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/caawriter.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/caawriter.html"/>
   </url>
+  <url>
+    <loc>https://maestrolivio.github.io/app/elephantcoding.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/elephantcoding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/elephantcoding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/elephantcoding.html"/>
+  </url>
+  <url>
+    <loc>https://maestrolivio.github.io/en/app/elephantcoding.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://maestrolivio.github.io/app/elephantcoding.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maestrolivio.github.io/en/app/elephantcoding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maestrolivio.github.io/app/elephantcoding.html"/>
+  </url>
 </urlset>

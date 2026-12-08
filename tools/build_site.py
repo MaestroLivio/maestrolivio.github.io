@@ -71,7 +71,9 @@ def facts_html(lang, app=None):
 def stage_tiles(lang, base):
     out = []
     letters = "abcdef"
-    for index, app in enumerate(APPS):
+    # La composizione dell'hero è pensata per sei tessere: le altre app
+    # compaiono nella griglia e nei download qui sotto.
+    for index, app in enumerate(APPS[:6]):
         out.append(
             '<figure class="tile tile-%s">\n'
             '              <img src="%sassets/apps/%s/preview.jpg" alt="" width="512" height="512" loading="lazy">\n'
@@ -144,6 +146,9 @@ def download_card_html(lang, app, base, app_dir, compact=False):
     page = rel.get("page") or rel.get("latest") or app["repo"] + "/releases"
     live = app["live"]
     demo = bool(app.get("demo"))
+    android_debug = not (rel.get("has") or {}).get("android") and any(
+        item["os"] == "android" for item in rel.get("alt") or []
+    )
 
     attrs = ['data-dl-page="%s"' % a(page)]
     for os_name in ("windows", "macos", "android", "chromeos", "linux", "ios"):
@@ -161,9 +166,12 @@ def download_card_html(lang, app, base, app_dir, compact=False):
                 'data-dl-btn-%s="%s"'
                 % (os_name, a(ui["demo"] if demo else ui["online"]))
             )
-            hint = ui["caa_android"] if (demo and os_name == "android") else (
-                ui["caa_no_native"] if demo else ui["no_native"]
-            )
+            if demo and os_name == "android":
+                hint = ui["caa_android"]
+            elif os_name == "android" and android_debug:
+                hint = ui["android_debug"]
+            else:
+                hint = ui["caa_no_native"] if demo else ui["no_native"]
             attrs.append('data-dl-hint-%s="%s"' % (os_name, a(hint)))
 
     alt_items = []

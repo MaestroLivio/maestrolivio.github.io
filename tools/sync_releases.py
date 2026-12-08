@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Legge l'ultima release GitHub dei sei progetti e aggiorna tools/releases.json.
+"""Legge l'ultima release GitHub dei sette progetti e aggiorna tools/releases.json.
 
 Uso:
     python3 tools/sync_releases.py
@@ -27,6 +27,7 @@ REPOS = {
     "subitizing": "MaestroLivio/subitizing",
     "cubilab": "MaestroLivio/CubiLab",
     "caawriter": "MaestroLivio/caa-writer",
+    "elephantcoding": "MaestroLivio/ElephantCoding",
 }
 
 API = "https://api.github.com/repos/{repo}/releases/latest"
@@ -61,6 +62,8 @@ def fetch_latest(repo):
 
 def arch_of(name):
     n = name.lower()
+    if "universal" in n:
+        return "universal"
     if any(token in n for token in ("arm64", "aarch64", "apple-silicon", "apple silicon")):
         return "arm64"
     if any(token in n for token in ("x64", "x86_64", "x86-64", "amd64", "intel")):
@@ -76,10 +79,12 @@ def classify(name):
         return None
 
     if n.endswith(".apk"):
+        debug = "debug" in n
         return {
             "os": "android",
             "kind": "apk",
-            "signed": "unsigned" not in n,
+            "signed": not debug and "unsigned" not in n,
+            "debug": debug,
         }
 
     if n.endswith(".msi"):
