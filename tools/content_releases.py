@@ -14,7 +14,7 @@ DATA = ROOT / "tools" / "releases.json"
 OS_ORDER = ["windows", "macos", "android", "chromeos", "linux"]
 
 KIND_ORDER = {
-    "windows": ["installer", "msi", "portable"],
+    "windows": ["installer", "installer_zip", "msi", "portable", "portable_zip"],
     "macos": ["dmg", "zip"],
     "android": ["apk"],
     "chromeos": ["zip"],
@@ -30,7 +30,9 @@ LABELS = {
         "linux": "Linux",
         "ios": "iPhone e iPad",
         "installer": "Installer",
+        "installer_zip": "Installer ZIP da estrarre",
         "portable": "Portable",
+        "portable_zip": "Portable ZIP",
         "msi": "MSI",
         "dmg": "DMG",
         "zip": "ZIP",
@@ -56,7 +58,9 @@ LABELS = {
         "linux": "Linux",
         "ios": "iPhone and iPad",
         "installer": "Installer",
+        "installer_zip": "Installer ZIP (extract first)",
         "portable": "Portable",
+        "portable_zip": "Portable ZIP",
         "msi": "MSI",
         "dmg": "DMG",
         "zip": "ZIP",

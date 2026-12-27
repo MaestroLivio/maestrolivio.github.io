@@ -120,8 +120,9 @@ python3 tools/build_site.py      # rigenera le pagine con i nuovi link
 `sync_releases.py` legge `releases/latest` dei sette repository, sceglie i file
 utili (installer, DMG, APK, ZIP ChromeOS, pacchetti Linux) e scarta checksum e
 metadati. `content_releases.py` decide poi il pacchetto principale per sistema:
-installer per Windows, DMG per macOS (Apple Silicon quando disponibile), APK
-firmato per Android.
+installer per Windows (anche ZIP contenenti l'installer), DMG per macOS
+(Apple Silicon quando disponibile), APK firmato per Android. Se una lettura
+delle release fallisce, il manifesto esistente non viene sovrascritto.
 
 Casi particolari gestiti dal sito:
 
@@ -129,8 +130,8 @@ Casi particolari gestiti dal sito:
   browser.
 - Su Mac Intel l'app è disponibile solo se la release include un pacchetto
   `x64` (per ora Semantica in Gioco); altrimenti il sito lo dichiara.
-- L'APK Android di CAA Writer non è firmato: resta elencato come test, ma il
-  pulsante principale riporta alla demo.
+- CAA Writer pubblica un APK Android firmato; l'app desktop su Windows e
+  macOS resta la versione di riferimento.
 - ElephantCoding pubblica un APK Android `debug`: è elencato come test, mentre
   la versione web si apre online e le build desktop hanno il pulsante
   principale.

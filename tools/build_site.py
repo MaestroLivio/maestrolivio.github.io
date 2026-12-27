@@ -199,6 +199,8 @@ def download_card_html(lang, app, base, app_dir, compact=False):
         )
 
     caveats = []
+    if app["slug"] == "subitizing" and version == "2.5.2":
+        caveats.append('<p class="dl-caveat">%s</p>' % t(ui["subitizing_release_note"]))
     if demo:
         caveats.append('<p class="dl-warn">%s</p>' % t(ui["caa_demo"]))
     if rel.get("has", {}).get("macos") and not rel.get("mac_intel"):

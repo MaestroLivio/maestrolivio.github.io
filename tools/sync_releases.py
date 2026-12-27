@@ -34,7 +34,7 @@ API = "https://api.github.com/repos/{repo}/releases/latest"
 
 OS_ORDER = ["windows", "macos", "android", "chromeos", "linux"]
 KIND_ORDER = {
-    "windows": ["installer", "portable", "msi"],
+    "windows": ["installer", "installer_zip", "msi", "portable", "portable_zip"],
     "macos": ["dmg", "zip"],
     "android": ["apk"],
     "chromeos": ["zip"],
@@ -118,6 +118,11 @@ def classify(name):
             return {"os": "chromeos", "kind": "zip", "arch": None}
         if "web" in n or "pwa" in n:
             return None
+        if re.search(r"(?:^|[-_.])win(?:dows)?(?:[-_.]|$)", n):
+            if "installer" in n or "setup" in n:
+                return {"os": "windows", "kind": "installer_zip", "arch": arch_of(name)}
+            if "portable" in n:
+                return {"os": "windows", "kind": "portable_zip", "arch": arch_of(name)}
         if "mac" in n or "osx" in n or "darwin" in n:
             return {"os": "macos", "kind": "zip", "arch": arch_of(name)}
         return None
@@ -174,6 +179,9 @@ def main():
         tag = release.get("tag_name") or ""
         version = tag[1:] if tag.startswith("v") else tag
         version = version.strip()
+        if not version or not release.get("html_url"):
+            errors.append("%s (%s): metadati release incompleti" % (slug, repo))
+            continue
         assets = collect(version, release.get("assets") or [])
 
         apps[slug] = {
@@ -199,9 +207,8 @@ def main():
         print("\nErrori:", file=sys.stderr)
         for error in errors:
             print("  " + error, file=sys.stderr)
-        if len(errors) == len(REPOS):
-            print("Nessuna release letta: releases.json invariato.", file=sys.stderr)
-            return 1
+        print("Sincronizzazione incompleta: releases.json invariato.", file=sys.stderr)
+        return 1
 
     data = {
         "generated": date.today().isoformat(),
