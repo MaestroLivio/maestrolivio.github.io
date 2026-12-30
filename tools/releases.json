@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-30",
   "source": "GitHub REST API, releases/latest",
   "apps": {
     "sillabe": {
@@ -263,59 +263,59 @@
     },
     "caawriter": {
       "repo": "MaestroLivio/caa-writer",
-      "tag": "v0.19.2",
-      "version": "0.19.2",
-      "name": "CAA Writer v0.19.2",
-      "page": "https://github.com/MaestroLivio/caa-writer/releases/tag/v0.19.2",
+      "tag": "v0.20.0",
+      "version": "0.20.0",
+      "name": "CAA Writer v0.20.0",
+      "page": "https://github.com/MaestroLivio/caa-writer/releases/tag/v0.20.0",
       "latest": "https://github.com/MaestroLivio/caa-writer/releases/latest",
-      "published": "2026-12-27",
+      "published": "2026-12-29",
       "assets": [
         {
-          "name": "CAA-Writer_0.19.2_windows-x64-setup.exe",
-          "size": 160423825,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA-Writer_0.19.2_windows-x64-setup.exe",
+          "name": "CAA-Writer_0.20.0_windows-x64-setup.exe",
+          "size": 164298087,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA-Writer_0.20.0_windows-x64-setup.exe",
           "os": "windows",
           "kind": "installer",
           "arch": "x64"
         },
         {
-          "name": "CAA.Writer_0.19.2_x64_en-US.msi",
-          "size": 210189138,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA.Writer_0.19.2_x64_en-US.msi",
+          "name": "CAA.Writer_0.20.0_x64_en-US.msi",
+          "size": 211508050,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA.Writer_0.20.0_x64_en-US.msi",
           "os": "windows",
           "kind": "msi",
           "arch": "x64",
           "locale": "en"
         },
         {
-          "name": "CAA.Writer_0.19.2_x64_it-IT.msi",
-          "size": 210191259,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA.Writer_0.19.2_x64_it-IT.msi",
+          "name": "CAA.Writer_0.20.0_x64_it-IT.msi",
+          "size": 211510171,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA.Writer_0.20.0_x64_it-IT.msi",
           "os": "windows",
           "kind": "msi",
           "arch": "x64",
           "locale": "it"
         },
         {
-          "name": "CAA-Writer_0.19.2_macos-arm64.dmg",
-          "size": 212237486,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA-Writer_0.19.2_macos-arm64.dmg",
+          "name": "CAA-Writer_0.20.0_macos-arm64.dmg",
+          "size": 213830028,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA-Writer_0.20.0_macos-arm64.dmg",
           "os": "macos",
           "kind": "dmg",
           "arch": "arm64"
         },
         {
-          "name": "CAA-Writer_0.19.2_macos-arm64.app.zip",
-          "size": 205904511,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA-Writer_0.19.2_macos-arm64.app.zip",
+          "name": "CAA-Writer_0.20.0_macos-arm64.app.zip",
+          "size": 207317197,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA-Writer_0.20.0_macos-arm64.app.zip",
           "os": "macos",
           "kind": "zip",
           "arch": "arm64"
         },
         {
-          "name": "CAA-Writer_0.19.2_android-universal.apk",
-          "size": 299669054,
-          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.19.2/CAA-Writer_0.19.2_android-universal.apk",
+          "name": "CAA-Writer_0.20.0_android-universal.apk",
+          "size": 302768231,
+          "url": "https://github.com/MaestroLivio/caa-writer/releases/download/v0.20.0/CAA-Writer_0.20.0_android-universal.apk",
           "os": "android",
           "kind": "apk",
           "signed": true,
